@@ -13,6 +13,8 @@ RUN npm run build
 
 FROM node:20-alpine AS run
 WORKDIR /app
+# Apply Alpine security updates published after the base image was built.
+RUN apk upgrade --no-cache
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0
 RUN addgroup -S app && adduser -S app -G app
 COPY --from=build /app/public ./public
