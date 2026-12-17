@@ -9,5 +9,5 @@ redis==5.2.1
 httpx==0.28.1
 PyJWT==2.15.0
 bcrypt==4.2.1
-cryptography==50.0.1
+cryptography==51.0.1
 reportlab==4.2.5
