@@ -30,7 +30,7 @@ jobs:
         with: { python-version: "3.12" }
       - uses: actions/setup-node@v6
         with: { node-version: "22" }
-      - run: pip install -r collector/requirements.txt
+      - run: pip install -r collector/requirements.txt pytest
       - name: Browser tests (jsdom + headless Chrome)
         working-directory: e2e
         env:
@@ -73,14 +73,17 @@ jobs:
         run: |
           docker build -t threatintflux-backend:ci soc-pro/backend
           docker build -t threatintflux-frontend:ci soc-pro/frontend
+      # Supply-chain note: trivy-action tags 0.0.1-0.34.2 were hijacked on 2026-03-19 (CVE-2026-33634) and
+      # 0.31.0-0.33.1 have a command-injection flaw (CVE-2026-26189). Use >= v0.36.0 and pin to the full
+      # commit SHA of a release you have verified (Dependabot can keep the SHA current).
       - name: Scan images (Trivy)
-        uses: aquasecurity/trivy-action@0.33.1
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: threatintflux-backend:ci
           severity: CRITICAL,HIGH
           ignore-unfixed: true
           exit-code: "1"
-      - uses: aquasecurity/trivy-action@0.33.1
+      - uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: threatintflux-frontend:ci
           severity: CRITICAL,HIGH
