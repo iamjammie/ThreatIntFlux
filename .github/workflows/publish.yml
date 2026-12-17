@@ -1,0 +1,128 @@
+# ThreatIntFlux: daily collection, validation and GitHub Pages publication.
+#
+# Schedule (default timezone Asia/Kolkata = UTC+05:30):
+#   00:45 UTC = 06:15 IST  collect -> normalise/dedupe -> correlate/enrich -> briefing -> publish (~06:20 IST)
+# GitHub may delay scheduled runs at busy times; the portal shows the real snapshot time and a stale
+# warning after 36 hours. Run it by hand from the Actions tab at any time ("Run workflow").
+#
+# Last-known-good: the collector reads the currently published data/latest.json first. A source that
+# fails keeps its previous data (marked stale). If the new snapshot fails validation the job stops
+# before deployment, so the live site is never replaced by a broken or empty one.
+name: ThreatIntFlux publish
+
+on:
+  schedule:
+    - cron: "45 0 * * *"
+    # Optional hourly refresh for frequently updated feeds (uncomment to enable):
+    # - cron: "15 * * * *"
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Optional comma-separated source ids to collect (blank = all enabled sources)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: threatintflux-publish
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      generated_at: ${{ steps.collect.outputs.generated_at }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - id: pages
+        uses: actions/configure-pages@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: collector/requirements.txt
+
+      - name: Install collector dependencies
+        run: pip install -r collector/requirements.txt
+
+      - name: Collect, validate and build
+        id: collect
+        working-directory: collector
+        env:
+          # Credentials come only from repository secrets. They are sent to the source APIs and
+          # never written to the snapshot or the site (the publisher refuses if one appears).
+          # Legacy ThreatIntFlux names (THREATFOX_KEY, MALWAREBAZAAR_KEY, NVD_KEY) also work.
+          # OTX and ransomware.live are never collected here: their terms do not allow publishing.
+          ABUSECH_AUTH_KEY: ${{ secrets.ABUSECH_AUTH_KEY || secrets.THREATFOX_KEY || secrets.MALWAREBAZAAR_KEY }}
+          NVD_API_KEY: ${{ secrets.NVD_API_KEY || secrets.NVD_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CERTIN_FEED_URL: ${{ vars.CERTIN_FEED_URL }}
+          TIF_TIMEZONE: ${{ vars.TIF_TIMEZONE || 'Asia/Kolkata' }}
+          BASE_URL: ${{ vars.TIF_PUBLIC_BASE_URL || steps.pages.outputs.base_url }}
+          ONLY: ${{ github.event.inputs.only }}
+        run: |
+          set -euo pipefail
+          base="${BASE_URL%/}"
+          args=(run --out ../site --snapshot-out ../snapshot.json
+                --previous "${base}/data/latest.json"
+                --endpoint "${base}/data/latest.json")
+          if [ -n "${ONLY:-}" ]; then args+=(--only "$ONLY"); fi
+          python -m tlcollect "${args[@]}"
+          echo "generated_at=$(python -c 'import json;print(json.load(open("../snapshot.json"))["generated_at"])')" >> "$GITHUB_OUTPUT"
+
+      - name: Check the built site for secrets
+        env:
+          ABUSECH_AUTH_KEY: ${{ secrets.ABUSECH_AUTH_KEY || secrets.THREATFOX_KEY || secrets.MALWAREBAZAAR_KEY }}
+          NVD_API_KEY: ${{ secrets.NVD_API_KEY || secrets.NVD_KEY }}
+        run: |
+          set -euo pipefail
+          for value in "${ABUSECH_AUTH_KEY:-}" "${NVD_API_KEY:-}"; do
+            if [ -n "$value" ] && grep -rqF -- "$value" site; then echo "::error::credential found in site output"; exit 1; fi
+          done
+
+      - name: Keep a dated copy of the snapshot (90 days)
+        uses: actions/upload-artifact@v7
+        with:
+          name: snapshot-${{ github.run_id }}
+          path: snapshot.json
+          retention-days: 90
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    needs: collect
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+
+  report-failure:
+    # Feed-level failures are shown in the portal. This opens an issue only when the whole run fails.
+    needs: [collect, deploy]
+    if: failure()
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="ThreatIntFlux publish run failed"
+          existing=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "$title in:title" --json number -q '.[0].number')
+          body="The scheduled collection or deployment failed: $RUN_URL. The previously published snapshot is still live (last-known-good)."
+          if [ -n "$existing" ]; then gh issue comment "$existing" -R "$GITHUB_REPOSITORY" --body "$body";
+          else gh issue create -R "$GITHUB_REPOSITORY" --title "$title" --body "$body"; fi

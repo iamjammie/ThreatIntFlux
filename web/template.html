@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="__TIF_CSP__">
+<meta name="referrer" content="no-referrer">
+<meta name="threatintflux-endpoint" content="__TIF_ENDPOINT__">
+<title>ThreatIntFlux — The Edge Before Engagement</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230b1224' stroke='%2322d3ee' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2322d3ee'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#070b16;--bg2:#0b1224;--panel:#0f172a;--panel2:#131d33;--line:#1e2a44;--line2:#2a3a5c;--ink:#e6edf7;--muted:#93a1b8;--faint:#64748b;
+--cyan:#22d3ee;--teal:#14b8a6;--accent:#22d3ee;--accent-ink:#04131a;--amber:#f5a524;--orange:#f97316;--red:#ef4444;--green:#22c55e;
+--chart:#22d3ee;--chart2:#14b8a6;--grid:#1c2740;--shadow:0 1px 0 rgba(255,255,255,.03) inset,0 8px 24px rgba(0,0,0,.35);
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--sans:Inter,"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
+[data-theme=light]{--bg:#f4f7fb;--bg2:#eef2f8;--panel:#ffffff;--panel2:#f6f8fc;--line:#dbe3ef;--line2:#c8d3e4;--ink:#0f172a;--muted:#475569;--faint:#64748b;
+--accent:#0e7490;--accent-ink:#ffffff;--chart:#0891b2;--chart2:#0d9488;--grid:#e5ebf4;--amber:#b45309;--orange:#c2410c;--red:#b91c1c;--green:#15803d;--shadow:0 1px 2px rgba(15,23,42,.06)}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+[data-theme=dark] body{background:radial-gradient(1200px 600px at 10% -10%,#0d2236 0,transparent 60%),radial-gradient(900px 500px at 110% 0,#0b1d2b 0,transparent 55%),var(--bg)}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg2) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:14px;padding:10px 20px;flex-wrap:wrap;max-width:1600px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;min-width:220px}.brand svg{flex:none}
+.brand b{font-size:18px;letter-spacing:.3px}.brand small{display:block;color:var(--muted);font-size:11.5px;letter-spacing:.2px}
+.status{display:flex;gap:8px;flex-wrap:wrap;align-items:center;flex:1}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--panel);border-radius:999px;padding:3px 10px;font-size:12px;color:var(--muted);white-space:nowrap}
+.chip b{color:var(--ink);font-weight:600}.dot{width:8px;height:8px;border-radius:50%;background:var(--faint);flex:none}
+.dot.ok{background:var(--green)}.dot.warn{background:var(--amber)}.dot.bad{background:var(--red)}.dot.info{background:var(--accent)}
+@media (prefers-reduced-motion:no-preference){.dot.pulse{animation:pulse 2.6s ease-in-out infinite}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--green) 55%,transparent)}50%{box-shadow:0 0 0 5px transparent}}
+.tools{display:flex;gap:8px;align-items:center}
+.search{position:relative}.search input{width:260px;max-width:52vw;background:var(--panel);border:1px solid var(--line2);border-radius:8px;padding:7px 10px 7px 30px}
+.search svg{position:absolute;left:9px;top:9px}
+.btn{background:var(--panel);border:1px solid var(--line2);border-radius:8px;padding:6px 11px;cursor:pointer;color:var(--ink);font-size:13px}
+.btn:hover{border-color:var(--accent)}.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.btn.small{padding:3px 8px;font-size:12px}
+nav.tabs{display:flex;gap:2px;overflow-x:auto;padding:0 16px;max-width:1600px;margin:0 auto;scrollbar-width:thin}
+nav.tabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);padding:9px 12px;cursor:pointer;white-space:nowrap;font-size:13.5px}
+nav.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}nav.tabs button:hover{color:var(--ink)}
+main{max-width:1600px;margin:0 auto;padding:18px 20px 60px}
+.notice{border:1px solid var(--line2);background:var(--panel);border-left:3px solid var(--accent);border-radius:8px;padding:10px 14px;margin-bottom:14px;color:var(--muted);font-size:13px}
+.notice.warn{border-left-color:var(--amber)}.notice.bad{border-left-color:var(--red)}.notice b{color:var(--ink)}
+.fixture{background:repeating-linear-gradient(45deg,#7c2d12,#7c2d12 12px,#9a3412 12px,#9a3412 24px);color:#fff;text-align:center;font-weight:700;padding:6px;letter-spacing:.5px}
+h1.section{font-size:20px;margin:4px 0 4px}p.lede{color:var(--muted);margin:0 0 16px;max-width:900px}
+.grid{display:grid;gap:14px}.g-metrics{grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow);min-width:0}
+.card h2{font-size:14px;margin:0 0 2px;font-weight:600}.card .sub{color:var(--muted);font-size:12px;margin:0 0 10px}
+.metric{padding:12px 14px}.metric .k{color:var(--muted);font-size:12px}.metric .v{font-size:28px;font-weight:650;letter-spacing:-.5px;font-variant-numeric:tabular-nums;margin-top:2px}
+.metric .v.na{font-size:15px;color:var(--faint);font-weight:500;padding:8px 0 5px}.metric .m{color:var(--faint);font-size:11px;margin-top:2px}
+.metric{position:relative;overflow:hidden}.metric:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(var(--cyan),var(--teal));opacity:.75}
+.metric.risk:before{background:var(--red)}.metric.na:before{background:var(--faint)}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);font-weight:600;padding:8px;border-bottom:1px solid var(--line2);white-space:nowrap}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top;font-size:13px}tr:hover td{background:color-mix(in srgb,var(--panel2) 70%,transparent)}
+.scroll{overflow:auto;max-height:640px}.mono{font-family:var(--mono);font-size:12.5px;word-break:break-all}
+.badge{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line2);border-radius:6px;padding:1px 7px;font-size:11.5px;color:var(--muted);white-space:nowrap;background:var(--panel2)}
+.badge.kev{color:var(--ink);border-color:color-mix(in srgb,var(--red) 60%,var(--line2))}.badge.kev:before{content:"";width:7px;height:7px;border-radius:2px;background:var(--red)}
+.badge.ransom{color:var(--ink);border-color:color-mix(in srgb,var(--orange) 60%,var(--line2))}.badge.ransom:before{content:"";width:7px;height:7px;border-radius:2px;background:var(--orange)}
+.badge.claim{color:var(--ink)}.badge.claim i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.filters input,.filters select{background:var(--panel);border:1px solid var(--line2);border-radius:8px;padding:6px 9px;min-width:0}
+.filters input{flex:1 1 220px}.count{color:var(--muted);font-size:12px;margin-left:auto}
+details.item{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin-bottom:8px}
+details.item>summary{list-style:none;cursor:pointer;padding:10px 14px;display:flex;gap:10px;align-items:flex-start}
+details.item>summary::-webkit-details-marker{display:none}details.item[open]>summary{border-bottom:1px solid var(--line)}
+details.item .body{padding:10px 14px 12px;color:var(--muted);font-size:13px}.item .title{color:var(--ink);font-weight:550}
+.meta{color:var(--faint);font-size:12px}.kv{display:grid;grid-template-columns:150px 1fr;gap:4px 12px;font-size:13px}.kv dt{color:var(--faint)}.kv dd{margin:0;color:var(--ink)}
+.chev{flex:none;color:var(--faint);transition:transform .15s;margin-top:2px}details[open]>summary .chev{transform:rotate(90deg)}
+.empty{color:var(--faint);font-style:italic;padding:8px 0}.unavailable{border:1px dashed var(--line2);border-radius:10px;padding:16px;color:var(--muted);text-align:center}
+.chart{width:100%;overflow:visible}.chart text{fill:var(--muted);font-size:11px}.chart .val{fill:var(--ink)}
+.tooltip{position:fixed;z-index:50;pointer-events:none;background:var(--panel2);border:1px solid var(--line2);border-radius:8px;padding:6px 9px;font-size:12px;box-shadow:var(--shadow);max-width:320px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:6px}.legend span{display:inline-flex;align-items:center;gap:5px}.legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.matrix{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(118px,1fr);gap:6px;overflow-x:auto;padding-bottom:6px}
+.matrix .col h3{font-size:11.5px;margin:0 0 6px;color:var(--ink);font-weight:600;min-height:30px;line-height:1.25}.matrix .col h3 small{display:block;color:var(--faint);font-weight:400}
+.cell{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:5px;padding:3px 5px;margin-bottom:3px;font-size:10.5px;line-height:1.25;background:var(--panel2);color:var(--ink);cursor:pointer;min-height:30px}
+.cell small{color:var(--faint);display:block;font-family:var(--mono);font-size:9.5px}.cell.hot small{color:#04131a;opacity:.8}.cell:hover{border-color:var(--accent)}
+.graph{width:100%;height:520px;border:1px solid var(--line);border-radius:10px;background:var(--bg2)}
+.graph text{font-size:10.5px;fill:var(--ink);pointer-events:none}.graph .node{cursor:pointer}.graph line{stroke:var(--line2)}
+.split{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:14px}.list{max-height:720px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.list button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:8px 12px;cursor:pointer}
+.list button[aria-current=true]{background:var(--panel2);box-shadow:inset 3px 0 var(--accent)}.list button:hover{background:var(--panel2)}
+.results{position:absolute;right:0;top:42px;width:min(560px,92vw);max-height:70vh;overflow:auto;background:var(--panel);border:1px solid var(--line2);border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,.45);padding:8px;z-index:40}
+.results h4{margin:8px 6px 4px;font-size:11px;text-transform:uppercase;color:var(--muted);letter-spacing:.5px}
+.results button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:6px;padding:6px 8px;cursor:pointer}.results button:hover{background:var(--panel2)}
+.hbar{display:grid;grid-template-columns:minmax(110px,38%) 1fr 48px;gap:8px;align-items:center;font-size:12.5px;margin:4px 0}
+.hbar .track{height:10px;background:var(--grid);border-radius:3px;overflow:hidden}.hbar .fill{height:100%;background:var(--chart);border-radius:3px}
+.hbar .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}.hbar .lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+footer{max-width:1600px;margin:0 auto;padding:20px;color:var(--faint);font-size:12px;border-top:1px solid var(--line)}
+body.present{font-size:16px}body.present nav.tabs,body.present .tools .hide-present{display:none}body.present main{max-width:none}
+@media (max-width:820px){.split{grid-template-columns:1fr}.kv{grid-template-columns:1fr}.brand{min-width:0}.search input{width:100%}.tools{width:100%}.search{flex:1}
+.hide-sm{display:none}main{padding:14px 12px 40px}.bar{padding:10px 12px}.g-metrics{grid-template-columns:1fr 1fr;gap:10px}
+.metric .v{font-size:22px}.metric .m{display:none}}
+.nowrap{white-space:nowrap;font-family:var(--mono);font-size:12.5px}
+.printable header h1{font-size:22px;margin:0 0 2px}.docsec{margin-top:16px}.docsec h2{font-size:15px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.printable table{font-size:12px}.suite{margin-bottom:6px}
+@media print{header.top,nav.tabs,.tools,footer,.notice,#fixture{display:none}body{background:#fff;color:#000}
+body.printing main>*:not(.printable){display:none}.card{box-shadow:none;border:0}.printable{padding:0}
+.printable *{color:#000!important;border-color:#bbb!important;background:#fff!important}}
+</style>
+</head>
+<body>
+<div id="fixture"></div>
+<header class="top">
+  <div class="bar">
+    <div class="brand">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13.5" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path d="M16 2.5a13.5 13.5 0 0 1 13.5 13.5" fill="none" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round"/><circle cx="16" cy="16" r="5" fill="#22d3ee"/><circle cx="16" cy="16" r="9" fill="none" stroke="#14b8a6" stroke-opacity=".6" stroke-width="1.5"/></svg>
+      <div><b>ThreatIntFlux</b><small>The Edge Before Engagement.</small></div>
+    </div>
+    <div class="status" id="status" aria-live="polite"></div>
+    <div class="tools">
+      <div class="search"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2"/></svg>
+        <label class="sr" for="q">Search all intelligence</label><input id="q" type="search" placeholder="Search CVEs, actors, techniques, IOCs… ( / )" autocomplete="off" spellcheck="false">
+        <div id="results" class="results" hidden></div></div>
+      <button class="btn hide-present" id="refresh" title="Check the hosted endpoint for a newer snapshot">Refresh</button>
+      <button class="btn hide-sm" id="present" title="Full-screen presentation mode">Present</button>
+      <button class="btn" id="theme" aria-label="Toggle light or dark theme">Theme</button>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Sections"></nav>
+</header>
+<main id="main"><div class="notice">Loading intelligence snapshot…</div></main>
+<footer id="footer"></footer>
+<div class="tooltip" id="tip" hidden></div>
+<script type="application/json" id="tif-snapshot">/*__SNAPSHOT_JSON__*/null</script>
+<script>
+"use strict";
+(function () {
+  // ------------------------------------------------------------------ helpers
+  var SNAP = null, SOURCE_MODE = "embedded", ENDPOINT_STATE = {state: "pending", message: ""};
+  var ENDPOINT = (document.querySelector('meta[name="threatintflux-endpoint"]') || {}).content || "";
+  var TZ = "Asia/Kolkata";
+  var CLAIM_COLORS = {confirmed_exploitation: "#ef4444", official_advisory: "#22d3ee", vendor_report: "#14b8a6", vendor_advisory: "#38bdf8",
+    community_report: "#f5a524", unverified_social: "#a78bfa", reference_knowledge: "#94a3b8", model_estimate: "#94a3b8", reference: "#94a3b8"};
+  var SECTIONS = [["overview", "Overview"], ["briefing", "Daily briefing"], ["reports", "Threat reports"], ["vulns", "Vulnerability radar"],
+    ["iocs", "IOC explorer"], ["ioas", "IOAs"], ["actors", "Adversaries"], ["attack", "ATT&CK"], ["foresight", "Foresight"], ["ransomware", "Ransomware"],
+    ["watch", "Vendors & sectors"], ["india", "India Cyber Watch"], ["social", "Researchers"], ["print", "Reports"], ["sources", "Sources & method"], ["settings", "Settings"]];
+  var current = "overview", presentTimer = null;
+
+  function h(tag, attrs, kids) {
+    var el = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      var v = attrs[k];
+      if (v === null || v === undefined || v === false) return;
+      if (k === "text") el.textContent = String(v);
+      else if (k === "class") el.className = v;
+      else if (k === "href") { var u = safeHref(v); if (u) { el.href = u; el.target = "_blank"; el.rel = "noopener noreferrer nofollow"; } }
+      else if (k.slice(0, 2) === "on") el.addEventListener(k.slice(2), v);
+      else el.setAttribute(k, v === true ? "" : String(v));
+    });
+    add(el, kids);
+    return el;
+  }
+  function add(el, kids) {
+    if (kids === null || kids === undefined || kids === false) return el;
+    if (!Array.isArray(kids)) kids = [kids];
+    kids.forEach(function (k) {
+      if (k === null || k === undefined || k === false) return;
+      if (Array.isArray(k)) add(el, k); else el.appendChild(typeof k === "object" ? k : document.createTextNode(String(k)));
+    });
+    return el;
+  }
+  var SVGNS = "http://www.w3.org/2000/svg";
+  function s(tag, attrs, kids) {
+    var el = document.createElementNS(SVGNS, tag);
+    Object.keys(attrs || {}).forEach(function (k) { if (attrs[k] !== null && attrs[k] !== undefined) el.setAttribute(k, attrs[k]); });
+    (kids || []).forEach(function (k) { el.appendChild(typeof k === "string" ? document.createTextNode(k) : k); });
+    return el;
+  }
+  function safeHref(u) {
+    if (typeof u !== "string") return null;
+    try { var p = new URL(u); return (p.protocol === "https:" || p.protocol === "http:") && !p.username ? p.href : null; } catch (e) { return null; }
+  }
+  function num(v) { return v === null || v === undefined ? null : Number(v).toLocaleString("en-IN"); }
+  function fmt(iso, withTime) {
+    if (!iso) return null;
+    var d = new Date(iso.length === 10 ? iso + "T00:00:00Z" : iso);
+    if (isNaN(d)) return iso;
+    var opt = withTime ? {timeZone: TZ, year: "numeric", month: "short", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false, timeZoneName: "short"}
+                       : {timeZone: iso.length === 10 ? "UTC" : TZ, year: "numeric", month: "short", day: "2-digit"};
+    try { return new Intl.DateTimeFormat("en-GB", opt).format(d); } catch (e) { return d.toISOString().slice(0, withTime ? 16 : 10); }
+  }
+  function ago(iso) {
+    if (!iso) return "unknown";
+    var mins = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
+    if (mins < 0) return "just now";
+    if (mins < 60) return mins + " min ago";
+    if (mins < 48 * 60) return Math.round(mins / 60) + " h ago";
+    return Math.round(mins / 1440) + " days ago";
+  }
+  function orNA(v, label) { return v === null || v === undefined || v === "" ? h("span", {class: "meta", text: label || "Not reported"}) : v; }
+  function claim(type) {
+    var label = (SNAP.claim_labels || {})[type] || type || "unclassified";
+    var i = h("i"); i.style.background = CLAIM_COLORS[type] || "#94a3b8";
+    return h("span", {class: "badge claim", title: "Evidence type"}, [i, label]);
+  }
+  function lower(x) { return String(x || "").toLowerCase(); }
+  function download(name, mime, text) {
+    var blob = new Blob([text], {type: mime}), url = URL.createObjectURL(blob);
+    var a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+  function csvCell(v) { var t = v === null || v === undefined ? "" : String(v); if (/^[=+\-@\t\r]/.test(t)) t = "'" + t; return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; }
+  function card(title, sub, body, extra) { return h("section", {class: "card" + (extra ? " " + extra : "")}, [title ? h("h2", {text: title}) : null, sub ? h("p", {class: "sub", text: sub}) : null, body]); }
+  function byId(list, key) { var m = {}; (list || []).forEach(function (x) { m[x[key || "id"]] = x; }); return m; }
+  function chev() { return s("svg", {class: "chev", width: 12, height: 12, viewBox: "0 0 24 24", "aria-hidden": "true"}, [s("path", {d: "M9 6l6 6-6 6", fill: "none", stroke: "currentColor", "stroke-width": 2.5})]); }
+
+  // ------------------------------------------------------------------- charts
+  var tip = document.getElementById("tip");
+  function showTip(e, text) { tip.textContent = text; tip.hidden = false; tip.style.left = Math.min(e.clientX + 14, innerWidth - 330) + "px"; tip.style.top = (e.clientY + 14) + "px"; }
+  function hideTip() { tip.hidden = true; }
+  function hbars(rows, opts) {
+    opts = opts || {};
+    if (!rows || !rows.length) return h("p", {class: "empty", text: opts.empty || "No data in this window."});
+    var max = Math.max.apply(null, rows.map(function (r) { return r.value; }).concat([1]));
+    return h("div", {role: "list", "aria-label": opts.label || "bar chart"}, rows.map(function (r) {
+      var fill = h("div", {class: "fill"}); fill.style.width = (100 * r.value / max) + "%";
+      if (r.color) fill.style.background = r.color;
+      var row = h("div", {class: "hbar", role: "listitem", title: r.label + ": " + r.value + (opts.unit ? " " + opts.unit : "")},
+        [h("span", {class: "lbl", text: r.label}), h("div", {class: "track"}, fill), h("span", {class: "n", text: num(r.value)})]);
+      if (r.onclick) { row.style.cursor = "pointer"; row.addEventListener("click", r.onclick); }
+      return row;
+    }));
+  }
+  function columns(series, opts) {
+    // Vertical bars with one bar per category; null values are drawn as "not collected" gaps, never zero.
+    opts = opts || {};
+    var W = 760, H = opts.height || 190, pl = 34, pr = 8, pt = 10, pb = 24, n = series.length;
+    var vals = series.map(function (d) { return d.value; }).filter(function (v) { return v !== null; });
+    var max = Math.max.apply(null, vals.concat([1])); var step = niceStep(max); max = Math.ceil(max / step) * step;
+    var bw = (W - pl - pr) / Math.max(n, 1);
+    var svg = s("svg", {class: "chart", viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": opts.label || "column chart", preserveAspectRatio: "none"});
+    for (var g = 0; g <= max; g += step) {
+      var y = pt + (H - pt - pb) * (1 - g / max);
+      svg.appendChild(s("line", {x1: pl, x2: W - pr, y1: y, y2: y, stroke: "var(--grid)", "stroke-width": 1}));
+      svg.appendChild(s("text", {x: pl - 6, y: y + 3, "text-anchor": "end"}, [String(g)]));
+    }
+    series.forEach(function (d, i) {
+      var x = pl + i * bw, bh = d.value === null ? 0 : (H - pt - pb) * d.value / max;
+      var hit = s("rect", {x: x, y: pt, width: bw, height: H - pt - pb, fill: "transparent"});
+      if (d.value === null) svg.appendChild(s("rect", {x: x + bw * .2, y: H - pb - 3, width: Math.max(bw * .6, 1), height: 3, fill: "var(--faint)", opacity: .5}));
+      else if (bh > 0) svg.appendChild(s("rect", {x: x + Math.max(bw * .12, .5), y: H - pb - bh, width: Math.max(bw * .76, 1), height: bh, rx: Math.min(3, bw * .3), fill: d.color || opts.color || "var(--chart)"}));
+      hit.addEventListener("mousemove", function (e) { showTip(e, d.label + ": " + (d.value === null ? "not collected" : d.value + (opts.unit ? " " + opts.unit : ""))); });
+      hit.addEventListener("mouseleave", hideTip);
+      svg.appendChild(hit);
+      var every = Math.ceil(n / 10);
+      if (i % every === 0 || i === n - 1) svg.appendChild(s("text", {x: x + bw / 2, y: H - 7, "text-anchor": "middle"}, [d.tick || d.label]));
+    });
+    var wrap = h("div", null, svg);
+    var table = h("details", null, [h("summary", {class: "meta", text: "View as table"}),
+      h("div", {class: "scroll"}, h("table", null, [h("thead", null, h("tr", null, [h("th", {text: opts.xLabel || "Period"}), h("th", {text: opts.yLabel || "Value"})])),
+        h("tbody", null, series.map(function (d) { return h("tr", null, [h("td", {text: d.label}), h("td", {text: d.value === null ? "not collected" : d.value})]); }))]))]);
+    wrap.appendChild(table);
+    return wrap;
+  }
+  function niceStep(max) { var raw = max / 4, mag = Math.pow(10, Math.floor(Math.log10(Math.max(raw, 1)))), r = raw / mag; return (r <= 1 ? 1 : r <= 2 ? 2 : r <= 5 ? 5 : 10) * mag; }
+
+  // ------------------------------------------------------------- status bar
+  function freshness() {
+    var age = (Date.now() - new Date(SNAP.generated_at).getTime()) / 3600000, limit = SNAP.stale_after_hours || 36;
+    if (age <= 26) return {cls: "ok", label: "Fresh"};
+    if (age <= limit) return {cls: "warn", label: "Ageing"};
+    return {cls: "bad", label: "Stale"};
+  }
+  function renderStatus() {
+    var el = document.getElementById("status"); el.textContent = "";
+    var f = freshness(), srcs = SNAP.sources || [];
+    var active = srcs.filter(function (x) { return ["disabled", "manual", "local_only", "not_configured"].indexOf(x.status) < 0; });
+    var ok = active.filter(function (x) { return x.status === "ok"; }).length;
+    var modeLabel = {embedded: "Embedded snapshot", live: SNAP.edition === "local" ? "Live from local companion" : "Live from hosted endpoint", offline: "Offline · embedded snapshot", imported: "Imported snapshot"}[SOURCE_MODE] || SOURCE_MODE;
+    var dot = h("span", {class: "dot " + f.cls + (f.cls === "ok" ? " pulse" : "")});
+    add(el, [
+      h("span", {class: "chip", title: "Snapshot generated " + SNAP.generated_at + " UTC"}, [dot, h("b", {text: f.label}), "updated " + ago(SNAP.generated_at)]),
+      h("span", {class: "chip hide-sm", title: "Generated at"}, ["Snapshot ", h("b", {text: fmt(SNAP.generated_at, true) || "unknown"})]),
+      h("span", {class: "chip", title: "Automated sources that succeeded in the last run"}, [h("span", {class: "dot " + (ok === active.length ? "ok" : ok >= active.length / 2 ? "warn" : "bad")}), h("b", {text: ok + "/" + active.length}), "sources healthy"]),
+      h("span", {class: "chip hide-sm", title: ENDPOINT_STATE.message}, [h("span", {class: "dot " + (SOURCE_MODE === "live" ? "info" : SOURCE_MODE === "offline" ? "warn" : "")}), modeLabel])
+    ]);
+  }
+  function banners() {
+    var out = [];
+    var mode = (SNAP.generator || {}).mode;
+    if (mode === "test-fixture" || mode === "demonstration") {
+      var fx = document.getElementById("fixture"); fx.textContent = "";
+      fx.appendChild(h("div", {class: "fixture", text: (mode === "test-fixture" ? "TEST FIXTURE DATA" : "DEMONSTRATION DATA") + " — NOT REAL THREAT INTELLIGENCE"}));
+    }
+    if (SNAP.edition === "local") out.push(h("div", {class: "notice warn"}, [h("b", {text: "Local edition. "}), "Includes sources licensed for personal use only (e.g. ransomware.live). Do not share or publish this copy."]));
+    var f = freshness();
+    if (f.cls === "bad") out.push(h("div", {class: "notice bad"}, [h("b", {text: "Stale intelligence. "}), "This snapshot was generated " + ago(SNAP.generated_at) + " (" + fmt(SNAP.generated_at, true) + "). Newer developments are not shown."]));
+    if (SOURCE_MODE === "offline") out.push(h("div", {class: "notice warn"}, [h("b", {text: "Showing the embedded snapshot. "}), ENDPOINT_STATE.message]));
+    var failed = (SNAP.sources || []).filter(function (x) { return x.status === "failed" || x.status === "stale"; });
+    if (failed.length) out.push(h("div", {class: "notice warn"}, [h("b", {text: failed.length + " source(s) failed in the last collection run. "}),
+      "Their last-known-good data is kept where available and marked stale. ", linkTo("sources", "See source health")]));
+    return out;
+  }
+  function linkTo(section, text) { return h("button", {class: "btn small", text: text, onclick: function () { go(section); }}); }
+
+  // --------------------------------------------------------------- sections
+  var renderers = {};
+  function metricTiles() {
+    return h("div", {class: "grid g-metrics"}, (SNAP.overview.metrics || []).map(function (m) {
+      var na = m.value === null || m.value === undefined;
+      var risk = !na && (m.id === "kev_recent" || m.id === "sources_failed" && m.value > 0);
+      return h("div", {class: "card metric" + (na ? " na" : risk ? " risk" : ""), title: m.method},
+        [h("div", {class: "k", text: m.label}), na ? h("div", {class: "v na", text: "Unavailable"}) : h("div", {class: "v", text: num(m.value)}), h("div", {class: "m", text: m.method})]);
+    }));
+  }
+  renderers.overview = function () {
+    var v = SNAP.vulnerabilities || {}, kev = v.kev, reports = (SNAP.reports || {}).items || [], iocs = SNAP.iocs || {};
+    var out = [h("h1", {class: "section", text: "Global intelligence overview"}),
+      h("p", {class: "lede", text: "Every figure below is computed from the records in this snapshot and links to its source. Unavailable means the source could not be collected; it never means zero activity."}),
+      metricTiles()];
+    var charts = [];
+    if (kev) charts.push(card("Exploited vulnerabilities added to CISA KEV per day", "Last " + kev.recent_days + " days by catalogue date (not attack date). The KEV catalogue is complete, so a zero is a real zero.",
+      columns(kev.daily_additions.map(function (d) { return {label: d.date, tick: d.date.slice(5), value: d.count}; }), {label: "KEV additions per day", unit: "CVEs", yLabel: "CVEs added"})));
+    else charts.push(card("Exploited vulnerabilities", null, h("div", {class: "unavailable", text: "CISA KEV could not be collected for this snapshot."})));
+    if (kev) charts.push(card("Most-affected vendors (KEV, " + kev.recent_days + "d)", "Vendors of CVEs added to KEV in the window.",
+      hbars(kev.vendors_recent.slice(0, 10).map(function (x) { return {label: x.vendor, value: x.count, onclick: function () { go("vulns", {vendor: x.vendor}); }}; }), {unit: "CVEs"})));
+    var topicCount = {};
+    reports.filter(function (r) { return within(r.published_at || r.collected_at, 7); }).forEach(function (r) { (r.topics || []).forEach(function (t) { topicCount[t] = (topicCount[t] || 0) + 1; }); });
+    charts.push(card("Trending threat topics (7d)", "Reports mentioning each topic in the last 7 days (keyword match on title/summary).",
+      hbars(Object.keys(topicCount).sort(function (a, b) { return topicCount[b] - topicCount[a]; }).map(function (t) { return {label: t, value: topicCount[t], onclick: function () { go("reports", {topic: t}); }}; }),
+        {empty: reports.length ? "No topic matches in the last 7 days." : "No report sources were collected."})));
+    var bySrc = {};
+    reports.forEach(function (r) { bySrc[r.source_name] = (bySrc[r.source_name] || 0) + 1; (r.supporting || []).forEach(function (x) { bySrc[x.source_name] = (bySrc[x.source_name] || 0) + 1; }); });
+    charts.push(card("Source contribution (" + ((SNAP.reports || {}).window_days || 30) + "d)", "Reports contributed per source, including coverage merged as supporting evidence. Coverage is not reliability.",
+      hbars(Object.keys(bySrc).sort(function (a, b) { return bySrc[b] - bySrc[a]; }).slice(0, 12).map(function (k) { return {label: k, value: bySrc[k]}; }), {empty: "No report sources were collected."})));
+    if (iocs.available) charts.push(card("Malware families in IOC feeds (7d)", "Families named by the listing feed.", hbars((iocs.malware_families || []).slice(0, 10).map(function (x) { return {label: x.family, value: x.count, onclick: function () { go("iocs", {family: x.family}); }}; }))));
+    var hist = (SNAP.history || {}).daily || [];
+    charts.push(card("Collection history", hist.length > 1 ? "Reports newly collected per daily run. Days without a run are shown as gaps." : "History builds up as daily snapshots accumulate (" + hist.length + " run so far).",
+      hist.length > 1 ? columns(fillDays(hist, 30, "reports_collected"), {label: "Reports collected per run", yLabel: "Reports collected", color: "var(--chart2)"}) : h("p", {class: "empty", text: "Trend charts appear after the second daily run."})));
+    var gridEl = h("div", {class: "grid g2"}, charts); gridEl.style.marginTop = "14px"; out.push(gridEl);
+    var top = reports.filter(function (r) { return r.source_count > 1 || (r.kev_cves || []).length; }).slice(0, 6);
+    out.push(card("Signals worth attention", "Reports covered by several independent sources or referencing KEV-listed CVEs.",
+      top.length ? h("div", null, top.map(reportItem)) : h("p", {class: "empty", text: "No multi-source or KEV-linked reporting in the current window."}), "")); out[out.length - 1].style.marginTop = "14px";
+    return out;
+  };
+  function fillDays(hist, days, key) {
+    var map = {}; hist.forEach(function (x) { map[x.date] = x[key]; });
+    var out = [], d = new Date(); d.setUTCHours(0, 0, 0, 0);
+    for (var i = days - 1; i >= 0; i--) { var dd = new Date(d.getTime() - i * 86400000).toISOString().slice(0, 10); out.push({label: dd, tick: dd.slice(5), value: map.hasOwnProperty(dd) ? map[dd] : null}); }
+    return out;
+  }
+  function within(iso, days) { return !!iso && (Date.now() - new Date(iso).getTime()) <= days * 86400000; }
+
+  renderers.briefing = function () {
+    var b = SNAP.briefing, sum = SNAP.summaries || {};
+    var out = [h("h1", {class: "section", text: "Daily intelligence briefing — " + (fmt(b.date) || b.date)}),
+      h("p", {class: "lede", text: "Period " + fmt(b.period_start, true) + " to " + fmt(b.period_end, true) + ". " + b.method}),
+      h("div", {class: "filters"}, [h("button", {class: "btn", text: "Download briefing (Markdown)", onclick: function () { download("threatintflux-briefing-" + b.date + ".md", "text/markdown", briefingMd()); }})])];
+    out.push(card("Executive summary", b.insufficient ? "Insufficient new intelligence in this period." : null, h("ul", null, b.executive_summary.map(function (t) { return h("li", {text: t}); }))));
+    b.sections.forEach(function (sec) {
+      var body = sec.items.length ? h("ul", null, sec.items.map(function (it) {
+        return h("li", null, [it.text, " ", claim(it.claim_type), " ", it.refs.filter(function (r) { return r.url; }).map(function (r) { return h("a", {href: r.url, text: "[" + r.source + "]"}); })]);
+      })) : h("p", {class: "empty", text: sec.empty_statement});
+      var d = h("details", {class: "item", open: sec.items.length ? true : null}, [h("summary", null, [chev(), h("span", {class: "title", text: sec.title}), h("span", {class: "meta", text: sec.items.length + " item(s)"})]), h("div", {class: "body"}, body)]);
+      out.push(d);
+    });
+    var rows = ["daily", "weekly", "monthly"].filter(function (k) { return sum[k]; }).map(function (k) {
+      var x = sum[k]; return h("tr", null, [h("td", {text: k[0].toUpperCase() + k.slice(1) + " (" + x.days + "d)"}), h("td", {text: x.kev_added === null ? "Unavailable" : x.kev_added}),
+        h("td", {text: x.reports}), h("td", {text: x.independent_multi_source}), h("td", {text: x.iocs === null ? "Unavailable" : x.iocs}),
+        h("td", {text: x.top_topics.map(function (t) { return t.topic + " (" + t.count + ")"; }).join(", ") || "—"})]);
+    });
+    out.push(card("Daily, weekly and monthly summaries", sum.note, h("div", {class: "scroll"}, h("table", null, [h("thead", null, h("tr", null, ["Period", "KEV added", "Reports", "Multi-source", "IOCs", "Top topics"].map(function (t) { return h("th", {text: t}); }))), h("tbody", null, rows)]))));
+    out.push(card("Intelligence gaps", "What this briefing could not see.", h("ul", null, b.gaps.map(function (g) { return h("li", {text: g}); }))));
+    out.push(card("Source references", null, b.references.length ? h("ul", null, b.references.map(function (r) { return h("li", null, [h("a", {href: r.url, text: r.title}), h("span", {class: "meta", text: " — " + r.source})]); })) : h("p", {class: "empty", text: "No references in this period."})));
+    out.slice(3).forEach(function (el) { el.style.marginBottom = "12px"; });
+    return out;
+  };
+  function briefingMd() {
+    var b = SNAP.briefing, lines = ["# ThreatIntFlux daily intelligence briefing — " + b.date, "", "Period: " + b.period_start + " to " + b.period_end + " (UTC)", "", "## Executive summary", ""];
+    b.executive_summary.forEach(function (t) { lines.push("- " + t); });
+    b.sections.forEach(function (sec) {
+      lines.push("", "## " + sec.title, "");
+      if (!sec.items.length) lines.push("_" + sec.empty_statement + "_");
+      sec.items.forEach(function (it) { lines.push("- " + it.text + " — *" + ((SNAP.claim_labels || {})[it.claim_type] || it.claim_type) + "* " + it.refs.filter(function (r) { return r.url; }).map(function (r) { return "[" + r.source + "](" + r.url + ")"; }).join(" ")); });
+    });
+    lines.push("", "## Intelligence gaps", ""); b.gaps.forEach(function (g) { lines.push("- " + g); });
+    return lines.join("\n") + "\n";
+  }
+
+  function reportItem(r) {
+    var tags = [];
+    (r.cves || []).slice(0, 8).forEach(function (c) { tags.push(h("span", {class: "badge" + ((r.kev_cves || []).indexOf(c) >= 0 ? " kev" : ""), title: (r.kev_cves || []).indexOf(c) >= 0 ? "Listed in CISA KEV (confirmed exploitation)" : "CVE mentioned", text: c})); });
+    (r.actors || []).forEach(function (a) { tags.push(h("span", {class: "badge", title: "Name/alias of an ATT&CK group appears in the text (unverified attribution)", text: "Actor named: " + a})); });
+    (r.attack_ids || []).slice(0, 6).forEach(function (t) { tags.push(h("span", {class: "badge mono", text: t})); });
+    (r.topics || []).forEach(function (t) { tags.push(h("span", {class: "badge", text: t})); });
+    var head = [chev(), h("div", {class: "grow"}, [h("div", {class: "title", text: r.title}),
+      h("div", {class: "meta"}, [r.trust_tier ? tier(r.trust_tier) : null, " ", r.source_name, " · published ", fmt(r.published_at, true) || "date not reported", r.source_count > 1 ? " · " + r.source_count + " independent sources" : ""]),
+      tags.length ? h("div", {class: "tags"}, tags) : null])];
+    var body = h("div", {class: "body"}, [
+      h("dl", {class: "kv"}, [h("dt", {text: "Evidence type"}), h("dd", null, [claim(r.claim_type), " ", tier(r.trust_tier)]),
+        h("dt", {text: "Actor named by source"}), h("dd", null, orNA((r.named_actors || []).join(", "), "None (attribution is the source's claim when present)")),
+        h("dt", {text: "Original source"}), h("dd", null, h("a", {href: r.url, text: r.source_name + " — open original"})),
+        h("dt", {text: "Published"}), h("dd", null, orNA(fmt(r.published_at, true))),
+        h("dt", {text: "Collected"}), h("dd", {text: fmt(r.collected_at, true)}),
+        h("dt", {text: "Incident date"}), h("dd", null, orNA(r.incident_date, "Not reported (publication date is not the incident date)")),
+        h("dt", {text: "Vendors / products"}), h("dd", null, orNA([].concat(r.vendors || [], r.products || []).join(", "), "None matched")),
+        h("dt", {text: "Sectors mentioned"}), h("dd", null, orNA((r.sectors || []).join(", "), "None matched")),
+        h("dt", {text: "Countries mentioned"}), h("dd", null, orNA((r.countries || []).join(", "), "None matched")),
+        h("dt", {text: "Summary"}), h("dd", null, orNA(r.summary, "Not republished (licence: link only). Read the original."))]),
+      (r.supporting || []).length ? h("div", null, [h("p", {class: "meta", text: "Also reported by:"}), h("ul", null, r.supporting.map(function (x) {
+        return h("li", null, [h("a", {href: x.url, text: x.source_name}), " — ", x.title, x.independent ? "" : " (same source)"]); }))]) : null]);
+    return h("details", {class: "item"}, [h("summary", null, head), body]);
+  }
+  renderers.reports = function (params) {
+    var items = (SNAP.reports || {}).items || [];
+    var f = {q: (params && params.q) || "", cat: "", topic: (params && params.topic) || "", country: (params && params.country) || "", kev: false};
+    var list = h("div"), count = h("span", {class: "count"});
+    function opts(values, label) { return [h("option", {value: "", text: label})].concat(values.map(function (v) { return h("option", {value: v, text: v}); })); }
+    var uniq = function (key) { var m = {}; items.forEach(function (r) { (r[key] || []).forEach(function (x) { m[x] = 1; }); }); return Object.keys(m).sort(); };
+    var cats = {}; items.forEach(function (r) { cats[r.source_category] = 1; });
+    var qi = h("input", {type: "search", placeholder: "Filter by title, source, CVE, actor…", value: f.q, "aria-label": "Filter reports"});
+    var cs = h("select", {"aria-label": "Source category"}, opts(Object.keys(cats).sort(), "All source types"));
+    var ts = h("select", {"aria-label": "Topic"}, opts(uniq("topics"), "All topics")); ts.value = f.topic;
+    var co = h("select", {"aria-label": "Country mentioned"}, opts(uniq("countries"), "All countries")); co.value = f.country;
+    var kv = h("label", {class: "meta"}, [h("input", {type: "checkbox"}), " KEV-linked only"]);
+    var tr = h("select", {"aria-label": "Trust tier"}, opts(["verified", "trusted", "unverified"], "All trust tiers"));
+    function draw() {
+      f.q = lower(qi.value); f.cat = cs.value; f.topic = ts.value; f.country = co.value; f.kev = kv.firstChild.checked; f.tier = tr.value;
+      var rows = items.filter(function (r) {
+        if (f.cat && r.source_category !== f.cat) return false;
+        if (f.topic && (r.topics || []).indexOf(f.topic) < 0) return false;
+        if (f.country && (r.countries || []).indexOf(f.country) < 0) return false;
+        if (f.kev && !(r.kev_cves || []).length) return false;
+        if (f.tier && r.trust_tier !== f.tier) return false;
+        return !f.q || lower([r.title, r.source_name, (r.cves || []).join(" "), (r.actors || []).join(" "), (r.attack_ids || []).join(" ")].join(" ")).indexOf(f.q) >= 0;
+      });
+      list.textContent = ""; count.textContent = rows.length + " of " + items.length;
+      if (!rows.length) list.appendChild(h("p", {class: "empty", text: items.length ? "No reports match these filters." : "No report sources were collected for this snapshot. See Sources & method."}));
+      rows.slice(0, 300).forEach(function (r) { list.appendChild(reportItem(r)); });
+    }
+    [qi, cs, ts, co, tr, kv].forEach(function (el) { el.addEventListener("input", draw); el.addEventListener("change", draw); });
+    draw();
+    return [h("h1", {class: "section", text: "Threat reports & advisories"}), h("p", {class: "lede", text: (SNAP.reports || {}).method}),
+      h("div", {class: "filters"}, [qi, cs, ts, co, tr, kv, count]), list];
+  };
+
+  renderers.vulns = function (params) {
+    var v = SNAP.vulnerabilities || {}, kev = v.kev;
+    var out = [h("h1", {class: "section", text: "Vulnerability & exploitation radar"}), h("p", {class: "lede", text: v.method || ""})];
+    if (!kev) { out.push(h("div", {class: "unavailable", text: "CISA KEV data is unavailable in this snapshot."})); return out; }
+    var e = kev.enrichment || {};
+    out.push(h("div", {class: "grid g3"}, [
+      card("Prioritisation", null, h("ol", {class: "meta"}, [h("li", {text: "Documented exploitation (KEV listing) first."}), h("li", {text: "Known ransomware campaign use (per CISA)."}),
+        h("li", {text: "EPSS probability, then CVSS severity, as supporting signals only."}), h("li", {text: "Asset relevance: filter by your vendors and products."})])),
+      card("Catalogue", null, h("dl", {class: "kv"}, [h("dt", {text: "KEV version"}), h("dd", {text: kev.catalog_version || "Not reported"}), h("dt", {text: "Released"}), h("dd", {text: fmt(kev.date_released, true) || "Not reported"}),
+        h("dt", {text: "Total entries"}), h("dd", {text: num(kev.total)}), h("dt", {text: "Known ransomware use"}), h("dd", {text: num(kev.ransomware_known_total)})])),
+      card("Enrichment coverage", "Of " + kev.recent_count + " recent KEV entries.", h("dl", {class: "kv"}, [h("dt", {text: "EPSS scored"}), h("dd", {text: e.epss_scored ? num(e.epss_scored) : "None (EPSS not collected)"}),
+        h("dt", {text: "CVSS (NVD) scored"}), h("dd", {text: e.cvss_scored ? num(e.cvss_scored) : "None (NVD not collected)"})]))]));
+    var months = kev.monthly_additions || [];
+    out.push(h("div", {class: "grid g2"}, [card("KEV additions per month", "Last 12 months, by catalogue date.", columns(months.map(function (m) { return {label: m.month, tick: m.month.slice(2), value: m.count}; }), {height: 170, xLabel: "Month", yLabel: "CVEs added"})),
+      card("Products added to KEV (" + kev.recent_days + "d)", null, hbars((kev.products_recent || []).slice(0, 10).map(function (x) { return {label: x.product, value: x.count}; })))]));
+    var vendors = {}; kev.recent.forEach(function (k) { vendors[k.vendor] = 1; });
+    var vq = h("input", {type: "search", placeholder: "Filter CVE, vendor, product…", "aria-label": "Filter vulnerabilities"});
+    var vs = h("select", {"aria-label": "Vendor"}, [h("option", {value: "", text: "All vendors"})].concat(Object.keys(vendors).sort().map(function (x) { return h("option", {value: x, text: x}); })));
+    if (params && params.vendor) vs.value = params.vendor;
+    var rs = h("select", {"aria-label": "Ransomware use"}, [h("option", {value: "", text: "Any ransomware use"}), h("option", {value: "Known", text: "Known ransomware use"}), h("option", {value: "Unknown", text: "Unknown"})]);
+    var sortSel = h("select", {"aria-label": "Sort"}, [h("option", {value: "date", text: "Newest in KEV"}), h("option", {value: "epss", text: "Highest EPSS"}), h("option", {value: "due", text: "Earliest due date"})]);
+    var tbody = h("tbody"), count = h("span", {class: "count"});
+    function draw() {
+      var q = lower(vq.value);
+      var rows = kev.recent.filter(function (k) { return (!vs.value || k.vendor === vs.value) && (!rs.value || k.ransomware_use === rs.value) && (!q || lower([k.cve, k.vendor, k.product, k.name].join(" ")).indexOf(q) >= 0); });
+      rows = rows.slice().sort(function (a, b) {
+        if (sortSel.value === "epss") return ((b.epss || {}).epss || -1) - ((a.epss || {}).epss || -1);
+        if (sortSel.value === "due") return String(a.due_date || "9").localeCompare(String(b.due_date || "9"));
+        return String(b.date_added).localeCompare(String(a.date_added));
+      });
+      tbody.textContent = ""; count.textContent = rows.length + " of " + kev.recent.length + " (last " + kev.recent_days + " days)";
+      rows.forEach(function (k) {
+        var detail = h("tr", {hidden: true}, h("td", {colspan: 8}, h("dl", {class: "kv"}, [h("dt", {text: "Description"}), h("dd", null, orNA(k.description)),
+          h("dt", {text: "Required action (CISA)"}), h("dd", null, orNA(k.required_action)), h("dt", {text: "CWE"}), h("dd", null, orNA((k.cwes || []).join(", "))),
+          h("dt", {text: "EPSS date"}), h("dd", null, orNA(k.epss && fmt(k.epss.date), "Not collected")),
+          h("dt", {text: "CVSS source"}), h("dd", null, orNA(k.cvss && (k.cvss.source + " · CVSS v" + k.cvss.version + " " + (k.cvss.severity || "")), "Not collected")),
+          h("dt", {text: "References"}), h("dd", null, [h("a", {href: "https://nvd.nist.gov/vuln/detail/" + k.cve, text: "NVD"}), " · ", h("a", {href: "https://www.cisa.gov/known-exploited-vulnerabilities-catalog", text: "CISA KEV"})].concat((k.references || []).map(function (u) { return [" · ", h("a", {href: u, text: new URL(u).hostname})]; })))])));
+        var row = h("tr", {tabindex: 0, title: "Show details"}, [h("td", null, h("span", {class: "badge kev mono", text: k.cve})), h("td", null, [h("div", {text: k.vendor}), h("div", {class: "meta", text: k.product})]),
+          h("td", {text: k.name || ""}), h("td", {text: fmt(k.date_added)}), h("td", {text: fmt(k.due_date) || "—"}),
+          h("td", null, k.ransomware_use === "Known" ? h("span", {class: "badge ransom", text: "Known"}) : h("span", {class: "meta", text: "Unknown"})),
+          h("td", null, k.epss ? (k.epss.epss * 100).toFixed(1) + "%" : h("span", {class: "meta", text: "n/a"})),
+          h("td", null, k.cvss && k.cvss.score !== null ? k.cvss.score + " (v" + k.cvss.version + ")" : h("span", {class: "meta", text: "n/a"}))]);
+        row.style.cursor = "pointer";
+        var toggle = function () { detail.hidden = !detail.hidden; };
+        row.addEventListener("click", toggle); row.addEventListener("keydown", function (e) { if (e.key === "Enter") toggle(); });
+        tbody.appendChild(row); tbody.appendChild(detail);
+      });
+    }
+    [vq, vs, rs, sortSel].forEach(function (el) { el.addEventListener("input", draw); el.addEventListener("change", draw); });
+    draw();
+    out.push(card("Recently added known exploited vulnerabilities", "Click a row for CISA's required action and references. EPSS/CVSS show n/a when not collected — that is not a low score.",
+      [h("div", {class: "filters"}, [vq, vs, rs, sortSel, h("button", {class: "btn small", text: "Export CSV", onclick: function () {
+        download("kev-recent.csv", "text/csv", ["cve,vendor,product,name,date_added_to_kev,due_date,known_ransomware_use,epss,cvss"].concat(kev.recent.map(function (k) {
+          return [k.cve, k.vendor, k.product, k.name, k.date_added, k.due_date, k.ransomware_use, k.epss ? k.epss.epss : "", k.cvss ? k.cvss.score : ""].map(csvCell).join(","); })).join("\n")); }}),
+        h("button", {class: "btn small", text: "Export STIX 2.1", onclick: exportStixKev}), count]),
+       h("div", {class: "scroll"}, h("table", null, [h("thead", null, h("tr", null, ["CVE", "Vendor / product", "Vulnerability", "Added to KEV", "Due", "Ransomware", "EPSS", "CVSS"].map(function (t) { return h("th", {text: t}); }))), tbody]))]));
+    out.push(card("Critical open-source advisories (GitHub Advisory Database)", "Reviewed advisories with critical severity. Severity is not evidence of exploitation.",
+      (v.ghsa || []).length ? h("div", {class: "scroll"}, h("table", null, [h("thead", null, h("tr", null, ["Advisory", "CVE", "Summary", "Packages", "Published"].map(function (t) { return h("th", {text: t}); }))),
+        h("tbody", null, v.ghsa.map(function (g) { return h("tr", null, [h("td", null, h("a", {href: g.url, text: g.id})), h("td", {class: "mono", text: g.cve || "—"}), h("td", {text: g.summary || ""}), h("td", {class: "mono", text: (g.packages || []).join(", ")}), h("td", {text: fmt(g.published)})]); }))]))
+        : h("div", {class: "unavailable", text: "GitHub advisories were not collected for this snapshot."})));
+    out.slice(3).forEach(function (el) { el.style.marginTop = "14px"; });
+    return out;
+  };
+
+  renderers.iocs = function (params) {
+    var data = SNAP.iocs || {}, items = data.items || [];
+    var out = [h("h1", {class: "section", text: "Curated IOC explorer"}), h("p", {class: "lede", text: data.method || ""})];
+    if (!data.available) {
+      out.push(h("div", {class: "unavailable"}, [h("b", {text: "IOC feeds were not collected for this snapshot. "}), "abuse.ch ThreatFox and URLhaus require a free Auth-Key; set the ABUSECH_AUTH_KEY repository secret to enable them. ",
+        linkTo("sources", "Source status")]));
+      return out;
+    }
+    var srcNames = {}; items.forEach(function (i) { srcNames[i.source_name] = 1; });
+    var qi = h("input", {type: "search", placeholder: "Filter value, malware, threat…", "aria-label": "Filter IOCs", value: (params && params.family) || ""});
+    var ty = h("select", {"aria-label": "Type"}, [h("option", {value: "", text: "All types"})].concat(["ipv4", "ipv6", "domain", "url", "md5", "sha1", "sha256"].map(function (t) { return h("option", {value: t, text: t}); })));
+    var so = h("select", {"aria-label": "Source"}, [h("option", {value: "", text: "All feeds"})].concat(Object.keys(srcNames).sort().map(function (t) { return h("option", {value: t, text: t}); })));
+    var tbody = h("tbody"), count = h("span", {class: "count"}), shown = [];
+    function draw() {
+      var q = lower(qi.value);
+      shown = items.filter(function (i) { return (!ty.value || i.type === ty.value) && (!so.value || i.source_name === so.value) && (!q || lower([i.value, i.malware, i.threat, (i.tags || []).join(" ")].join(" ")).indexOf(q) >= 0); });
+      tbody.textContent = ""; count.textContent = shown.length + " of " + items.length;
+      shown.slice(0, 500).forEach(function (i) {
+        tbody.appendChild(h("tr", null, [h("td", {class: "mono", text: i.value}), h("td", {text: i.type}), h("td", null, [i.malware || h("span", {class: "meta", text: "not reported"}), i.threat ? h("div", {class: "meta", text: i.threat}) : null]),
+          h("td", null, [i.source_name, " ", tier(i.trust_tier)]), h("td", {text: i.confidence === null || i.confidence === undefined ? "—" : i.confidence + "%"}), h("td", {text: fmt(i.first_seen, true) || "not reported"}),
+          h("td", {text: fmt(i.last_seen, true) || "not reported"}), h("td", null, [h("button", {class: "btn small", text: "Copy", title: "Copy the defanged value", onclick: function () { if (navigator.clipboard) navigator.clipboard.writeText(i.value); }}), i.reference ? [" ", h("a", {href: i.reference, text: "Source"})] : null])]));
+      });
+    }
+    [qi, ty, so].forEach(function (el) { el.addEventListener("input", draw); el.addEventListener("change", draw); });
+    draw();
+    out.push(card(null, null, [h("div", {class: "filters"}, [qi, ty, so,
+      h("button", {class: "btn small", text: "Export CSV (defanged)", onclick: function () { download("threatintflux-iocs-defanged.csv", "text/csv", ["type,value_defanged,source,threat,malware,first_seen,last_seen,collected_at,reference"].concat(shown.map(function (i) { return [i.type, i.value, i.source_name, i.threat, i.malware, i.first_seen, i.last_seen, i.collected_at, i.reference].map(csvCell).join(","); })).join("\n")); }}),
+      h("button", {class: "btn small", text: "Export JSON (defanged)", onclick: function () { download("threatintflux-iocs-defanged.json", "application/json", JSON.stringify({generated_at: SNAP.generated_at, note: "Defanged indicators", items: shown}, null, 1)); }}),
+      h("button", {class: "btn small", text: "Export STIX 2.1", title: "STIX patterns need real values, so this file contains live (not defanged) indicators. Handle it as malicious data.", onclick: function () { exportStixIndicators(shown); }}), count]),
+      h("div", {class: "scroll"}, h("table", null, [h("thead", null, h("tr", null, ["Indicator (defanged)", "Type", "Malware / threat", "Feed", "Confidence", "First seen", "Last seen", ""].map(function (t) { return h("th", {text: t}); }))), tbody]))]));
+    return out;
+  };
+
+  renderers.actors = function (params) {
+    var at = SNAP.attack;
+    var out = [h("h1", {class: "section", text: "Adversary & campaign intelligence"})];
+    if (!at) { out.push(h("div", {class: "unavailable", text: "MITRE ATT&CK could not be collected for this snapshot."})); return out; }
+    out.push(h("p", {class: "lede", text: "Profiles are MITRE ATT&CK reference knowledge (documented historical behaviour). \u201cRecent mentions\u201d are collected reports whose text contains a group name or alias — a name match, not verified attribution. Aliases are shown as MITRE lists them; ThreatIntFlux does not merge groups."}));
+    var reports = byId((SNAP.reports || {}).items), techs = byId(at.techniques);
+    var listEl = h("div", {class: "list", role: "listbox", "aria-label": "Threat groups"}), detail = h("div"), qi = h("input", {type: "search", placeholder: "Search group, alias, software…", "aria-label": "Search groups"});
+    var only = h("label", {class: "meta"}, [h("input", {type: "checkbox"}), " With recent mentions"]);
+    var selected = null;
+    function pick(g) {
+      selected = g; Array.prototype.forEach.call(listEl.children, function (b) { b.setAttribute("aria-current", b._g === g ? "true" : "false"); });
+      detail.textContent = "";
+      var mentions = (g.recent_mentions || []).map(function (id) { return reports[id]; }).filter(Boolean);
+      add(detail, [card(g.name + " (" + g.id + ")", "Last modified in ATT&CK " + (fmt(g.modified) || "unknown"), [
+        h("dl", {class: "kv"}, [h("dt", {text: "Aliases (per MITRE)"}), h("dd", null, orNA((g.aliases || []).filter(function (a) { return a !== g.name; }).join(", "), "None listed")),
+          h("dt", {text: "Reported affiliation"}), h("dd", null, h("span", {class: "meta", text: "Not a structured ATT&CK field. Read the ATT&CK profile; ThreatIntFlux never infers nationality from infrastructure."})),
+          h("dt", {text: "Description"}), h("dd", null, orNA(g.description)),
+          h("dt", {text: "Techniques"}), h("dd", {text: (g.techniques || []).length + " documented"}),
+          h("dt", {text: "Software"}), h("dd", null, orNA((g.software || []).join(", "), "None listed")),
+          h("dt", {text: "Campaigns"}), h("dd", null, orNA((g.campaigns || []).join(", "), "None in ATT&CK")),
+          h("dt", {text: "Reference"}), h("dd", null, h("a", {href: g.url, text: "MITRE ATT&CK profile"}))]),
+        h("h2", {text: "Recent mentions in collected reporting (" + mentions.length + ")"}),
+        mentions.length ? h("div", null, mentions.map(reportItem)) : h("p", {class: "empty", text: "No collected report in the last 30 days names this group."})]),
+        card("Relationship graph", "Evidence-backed links: techniques and software from ATT&CK, campaigns attributed in ATT&CK, reports that name the group. Click a node.", graph(g, mentions, techs))]);
+      detail.lastChild.style.marginTop = "14px";
+    }
+    function draw() {
+      var q = lower(qi.value), want = only.firstChild.checked;
+      listEl.textContent = "";
+      var rows = at.groups.filter(function (g) { return (!want || (g.recent_mentions || []).length) && (!q || lower([g.name, g.id, (g.aliases || []).join(" "), (g.software || []).join(" ")].join(" ")).indexOf(q) >= 0); });
+      rows.sort(function (a, b) { return ((b.recent_mentions || []).length - (a.recent_mentions || []).length) || a.name.localeCompare(b.name); });
+      rows.forEach(function (g) {
+        var b = h("button", {role: "option"}, [h("div", {class: "title", text: g.name}), h("div", {class: "meta", text: g.id + " · " + (g.techniques || []).length + " techniques" + ((g.recent_mentions || []).length ? " · " + g.recent_mentions.length + " recent mention(s)" : "")})]);
+        b._g = g; b.addEventListener("click", function () { pick(g); }); listEl.appendChild(b);
+      });
+      if (!rows.length) listEl.appendChild(h("p", {class: "empty", text: "No groups match."}));
+      if (rows.length && (!selected || rows.indexOf(selected) < 0)) pick(rows[0]);
+    }
+    qi.addEventListener("input", draw); only.addEventListener("change", draw);
+    if (params && params.q) qi.value = params.q;
+    draw();
+    out.push(h("div", {class: "split"}, [h("div", null, [h("div", {class: "filters"}, [qi, only]), listEl]), detail]));
+    var camps = at.campaigns || [];
+    out.push(card("Documented campaigns (MITRE ATT&CK)", "First/last seen as documented by MITRE. Attribution is MITRE's, shown only where ATT&CK records an attributed-to relationship.",
+      h("div", {class: "scroll"}, h("table", null, [h("thead", null, h("tr", null, ["Campaign", "Attributed to (per ATT&CK)", "First seen", "Last seen", "Techniques"].map(function (t) { return h("th", {text: t}); }))),
+        h("tbody", null, camps.map(function (c) { return h("tr", null, [h("td", null, [h("a", {href: c.url, text: c.name + " (" + c.id + ")"}), h("div", {class: "meta", text: c.description || ""})]), h("td", {text: (c.groups || []).join(", ") || "Not attributed in ATT&CK"}), h("td", {text: fmt(c.first_seen) || "not reported"}), h("td", {text: fmt(c.last_seen) || "not reported"}), h("td", {text: (c.techniques || []).length})]); }))]))));
+    out[out.length - 1].style.marginTop = "14px";
+    return out;
+  };
+  function graph(g, mentions, techs) {
+    var W = 900, H = 520, cx = W / 2, cy = H / 2;
+    var svg = s("svg", {class: "graph", viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "Relationship graph for " + g.name});
+    var nodes = [];
+    var tacticOrder = ((SNAP.attack || {}).tactics || []).map(function (t) { return t.shortname; });
+    var tech = (g.techniques || []).map(function (id) { return techs[id]; }).filter(Boolean).filter(function (t) { return !t.subtechnique; });
+    tech.sort(function (a, b) { return tacticOrder.indexOf((a.tactics || [])[0]) - tacticOrder.indexOf((b.tactics || [])[0]); });
+    tech.slice(0, 40).forEach(function (t) { nodes.push({kind: "technique", label: t.id, title: t.id + " " + t.name, url: t.url, ring: 1}); });
+    (g.software || []).slice(0, 16).forEach(function (x) { nodes.push({kind: "software", label: x, title: "Software: " + x, ring: 2}); });
+    (g.campaigns || []).slice(0, 8).forEach(function (x) { nodes.push({kind: "campaign", label: x, title: "Campaign (ATT&CK): " + x, ring: 2}); });
+    mentions.slice(0, 10).forEach(function (r) { nodes.push({kind: "report", label: r.source_name, title: "Report: " + r.title, url: r.url, ring: 3}); });
+    var colors = {technique: "#22d3ee", software: "#14b8a6", campaign: "#f5a524", report: "#a78bfa"};
+    var rings = {1: [], 2: [], 3: []}; nodes.forEach(function (n) { rings[n.ring].push(n); });
+    var radius = {1: 150, 2: 215, 3: 245};
+    Object.keys(rings).forEach(function (r) { rings[r].forEach(function (n, i) { var a = (i / Math.max(rings[r].length, 1)) * Math.PI * 2 + (r * .37); n.x = cx + Math.cos(a) * radius[r] * (W / H > 1.4 ? 1.45 : 1); n.y = cy + Math.sin(a) * radius[r] * .92; }); });
+    var edgeLayer = s("g"), nodeLayer = s("g"); svg.appendChild(edgeLayer); svg.appendChild(nodeLayer);
+    nodes.forEach(function (n) {
+      var line = s("line", {x1: cx, y1: cy, x2: n.x, y2: n.y, "stroke-width": 1, "stroke-opacity": .55}); edgeLayer.appendChild(line);
+      var gEl = s("g", {class: "node", tabindex: 0, transform: "translate(" + n.x + "," + n.y + ")"}, [s("circle", {r: n.kind === "technique" ? 5 : 7, fill: colors[n.kind], stroke: "var(--bg2)", "stroke-width": 2}),
+        s("text", {x: 9, y: 4}, [String(n.label).slice(0, 26)])]);
+      gEl.addEventListener("mousemove", function (e) { line.setAttribute("stroke", colors[n.kind]); line.setAttribute("stroke-opacity", 1); showTip(e, n.title); });
+      gEl.addEventListener("mouseleave", function () { line.removeAttribute("stroke"); line.setAttribute("stroke-opacity", .55); hideTip(); });
+      gEl.addEventListener("click", function () { var u = safeHref(n.url); if (u) window.open(u, "_blank", "noopener,noreferrer"); });
+      nodeLayer.appendChild(gEl);
+    });
+    nodeLayer.appendChild(s("g", {transform: "translate(" + cx + "," + cy + ")"}, [s("circle", {r: 30, fill: "var(--panel)", stroke: "#ef4444", "stroke-width": 2.5}), s("text", {"text-anchor": "middle", y: 4}, [g.name.slice(0, 16)])]));
+    var legend = h("div", {class: "legend"}, Object.keys(colors).map(function (k) { var i = h("i"); i.style.background = colors[k]; return h("span", null, [i, k + "s"]); }));
+    return h("div", null, [svg, legend, nodes.length ? null : h("p", {class: "empty", text: "No relationships recorded."})]);
+  }
+
+  renderers.attack = function () {
+    var at = SNAP.attack;
+    var out = [h("h1", {class: "section", text: "MITRE ATT&CK intelligence"})];
+    if (!at) { out.push(h("div", {class: "unavailable", text: "MITRE ATT&CK could not be collected for this snapshot."})); return out; }
+    var observed = byId(at.observed || []);
+    var modeSel = h("select", {"aria-label": "Heatmap mode"}, [h("option", {value: "observed", text: "Observed: cited in collected reports (30d)"}), h("option", {value: "reference", text: "Reference: number of ATT&CK groups using it"})]);
+    var hideEmpty = h("label", {class: "meta"}, [h("input", {type: "checkbox", checked: true}), " Hide techniques with no data"]);
+    if (!(at.observed || []).length) modeSel.value = "reference";
+    var matrix = h("div", {class: "matrix", role: "grid", "aria-label": "ATT&CK enterprise matrix"}), info = h("p", {class: "meta"});
+    var parents = at.techniques.filter(function (t) { return !t.subtechnique; });
+    var subCount = {}; at.techniques.forEach(function (t) { if (t.subtechnique) { var p = t.id.split(".")[0]; subCount[p] = (subCount[p] || 0) + 1; } });
+    function score(t, mode) {
+      if (mode === "reference") return t.group_count || 0;
+      var total = 0; Object.keys(observed).forEach(function (id) { if (id === t.id || id.split(".")[0] === t.id) total += observed[id].count; }); return total;
+    }
+    function draw() {
+      var mode = modeSel.value; matrix.textContent = "";
+      var max = Math.max.apply(null, parents.map(function (t) { return score(t, mode); }).concat([1]));
+      var shownTotal = 0;
+      at.tactics.forEach(function (tac) {
+        var cells = parents.filter(function (t) { return (t.tactics || []).indexOf(tac.shortname) >= 0; })
+          .map(function (t) { return {t: t, v: score(t, mode)}; }).filter(function (x) { return !hideEmpty.firstChild.checked || x.v > 0; })
+          .sort(function (a, b) { return b.v - a.v || a.t.name.localeCompare(b.t.name); });
+        shownTotal += cells.length;
+        matrix.appendChild(h("div", {class: "col", role: "row"}, [h("h3", null, [tac.name, h("small", {text: tac.id + " · " + cells.length})])].concat(cells.map(function (x) {
+          var c = h("button", {class: "cell", role: "gridcell", title: x.t.id + " " + x.t.name + "\n" + (mode === "reference" ? x.v + " ATT&CK group(s) documented using it" : x.v + " collected report citation(s)") + (subCount[x.t.id] ? "\n" + subCount[x.t.id] + " sub-techniques" : "")},
+            [x.t.name, h("small", {text: x.t.id + (x.v ? " · " + x.v : "")})]);
+          if (x.v) { var a = .18 + .72 * x.v / max; c.style.background = "color-mix(in srgb, " + (mode === "reference" ? "var(--chart2)" : "var(--chart)") + " " + Math.round(a * 100) + "%, var(--panel2))"; c.style.borderColor = "transparent"; if (a > .6) { c.style.color = "#04131a"; c.classList.add("hot"); } }
+          c.addEventListener("click", function () { showTechnique(x.t); });
+          return c;
+        }))));
+      });
+      info.textContent = mode === "observed" ? ((at.observed || []).length ? "Cells show how many collected reports explicitly cite the technique ID (sub-techniques roll up). Citation frequency is not prevalence." : "No collected report in the window cites an ATT&CK technique ID. Switch to Reference mode to explore ATT&CK knowledge.")
+        : "Reference knowledge: how many ATT&CK-documented groups are recorded using each technique. This is historical documentation, not current activity.";
+
+    }
+    var panel = h("div", {class: "card", hidden: true}); panel.style.marginTop = "12px";
+    var mits = byId(at.mitigations || []), reportsById = byId((SNAP.reports || {}).items);
+    function showTechnique(t) {
+      panel.hidden = false; panel.textContent = "";
+      var groups = (at.groups || []).filter(function (g) { return (g.techniques || []).some(function (id) { return id === t.id || id.split(".")[0] === t.id; }); });
+      var obs = Object.keys(observed).filter(function (id) { return id === t.id || id.split(".")[0] === t.id; });
+      var reps = []; obs.forEach(function (id) { (observed[id].report_ids || []).forEach(function (rid) { if (reportsById[rid] && reps.indexOf(reportsById[rid]) < 0) reps.push(reportsById[rid]); }); });
+      add(panel, [h("h2", {text: t.id + " " + t.name}), h("p", {class: "sub", text: "Tactics: " + (t.tactics || []).join(", ")}),
+        h("dl", {class: "kv"}, [h("dt", {text: "Reference"}), h("dd", null, h("a", {href: t.url, text: "MITRE ATT&CK technique page"})),
+          h("dt", {text: "Groups documented using it"}), h("dd", null, orNA(groups.slice(0, 30).map(function (g) { return g.name; }).join(", ") + (groups.length > 30 ? " (+" + (groups.length - 30) + " more)" : ""), "None documented")),
+          h("dt", {text: "Mitigations (ATT&CK)"}), h("dd", null, (t.mitigations || []).length ? t.mitigations.map(function (m, i) { var x = mits[m] || {id: m}; return [i ? ", " : "", h("a", {href: x.url, text: x.id + (x.name ? " " + x.name : "")})]; }) : h("span", {class: "meta", text: "None listed"})),
+          h("dt", {text: "Cited in collected reports"}), h("dd", {text: reps.length ? reps.length + " report(s) in the window" : "Not cited in the window"})]),
+        reps.length ? h("div", null, reps.slice(0, 5).map(reportItem)) : null,
+        h("button", {class: "btn small", text: "Close", onclick: function () { panel.hidden = true; }})]);
+      panel.scrollIntoView({block: "nearest"});
+    }
+    modeSel.addEventListener("change", draw); hideEmpty.addEventListener("change", draw);
+    draw();
+    out.push(h("p", {class: "lede", text: "ATT&CK version " + (at.version || "unknown") + ". " + at.attribution}));
+    out.push(card(null, null, [h("div", {class: "filters"}, [modeSel, hideEmpty, h("button", {class: "btn small", text: "Export ATT&CK Navigator layer", onclick: function () {
+      var top = Math.max.apply(null, (at.observed || []).map(function (o) { return o.count; }).concat([1]));
+      download("threatintflux-navigator-layer.json", "application/json", JSON.stringify({name: "ThreatIntFlux — techniques cited in reporting", versions: {attack: String(at.version || ""), navigator: "5.1.0", layer: "4.5"}, domain: "enterprise-attack",
+        description: "Count of collected reports citing each technique (" + SNAP.generated_at + ")", techniques: (at.observed || []).map(function (o) { return {techniqueID: o.id, score: o.count, comment: "Cited in " + o.count + " report(s)"}; }),
+        gradient: {colors: ["#e0f7fa", "#00838f"], minValue: 0, maxValue: top}}, null, 1)); }})]), info, matrix, panel]));
+    var obs = (at.observed || []).slice(0, 15), techs = byId(at.techniques);
+    out.push(card("Most-cited techniques (observed)", "From explicit technique IDs in collected reports.", hbars(obs.map(function (o) { return {label: o.id + " " + ((techs[o.id] || {}).name || ""), value: o.count}; }), {empty: "No technique IDs cited in collected reports."})));
+    out[out.length - 1].style.marginTop = "14px";
+    return out;
+  };
+
+  renderers.watch = function () {
+    var w = SNAP.watch || {};
+    return [h("h1", {class: "section", text: "Vendor, product, sector & country intelligence"}), h("p", {class: "lede", text: w.method || ""}),
+      h("div", {class: "grid g2"}, [
+        card("Vendor watchlist", "KEV additions (last 90d) and report mentions (last 30d).", h("div", {class: "scroll"}, h("table", null, [h("thead", null, h("tr", null, ["Vendor", "KEV additions (90d)", "Report mentions (30d)"].map(function (t) { return h("th", {text: t}); }))),
+          h("tbody", null, (w.vendors || []).map(function (v) { return h("tr", null, [h("td", {text: v.name}), h("td", {text: v.kev_recent}), h("td", {text: v.report_mentions})]); }))]))),
+        card("Products & technologies", "Report mentions (30d).", hbars((w.products || []).filter(function (x) { return x.report_mentions; }).map(function (x) { return {label: x.name, value: x.report_mentions}; }), {empty: "No product terms mentioned in collected reports."})),
+        card("Sectors mentioned", "Report mentions (30d). A mention is not confirmation that the sector was targeted.", hbars((w.sectors || []).filter(function (x) { return x.report_mentions; }).map(function (x) { return {label: x.name, value: x.report_mentions}; }), {empty: "No sector terms mentioned in collected reports."})),
+        card("Countries mentioned", "Report mentions (30d). Does not distinguish target, victim location, infrastructure or alleged affiliation.", hbars((w.countries || []).map(function (x) { return {label: x.name, value: x.report_mentions, onclick: function () { go("reports", {country: x.code}); }}; }), {empty: "No country terms mentioned in collected reports."}))])];
+  };
+
+  renderers.india = function () {
+    var india = (SNAP.watch || {}).india || {}, reports = byId((SNAP.reports || {}).items);
+    var items = (india.report_ids || []).map(function (id) { return reports[id]; }).filter(Boolean);
+    var certIn = (SNAP.sources || []).filter(function (x) { return x.id === "cert-in"; })[0];
+    var kevIndia = (((SNAP.vulnerabilities || {}).kev || {}).recent || []);
+    return [h("h1", {class: "section", text: "India Cyber Watch"}), h("p", {class: "lede", text: india.statement || "No India-specific data in this snapshot."}),
+      h("div", {class: "grid g3"}, [card("CERT-In", null, [h("p", {class: "meta", text: india.coverage_note || ""}), certIn ? h("a", {href: certIn.official_url, text: "Open CERT-In advisories"}) : null]),
+        card("Relevance of global intelligence", null, h("p", {class: "meta", text: "CISA KEV lists globally deployed products (" + kevIndia.length + " recent additions). Indian organisations running these products should treat KEV listings as confirmed exploitation, regardless of where the original attacks were observed."})),
+        card("How India mentions are found", null, h("p", {class: "meta", text: "Deterministic keyword match on India, Indian and major Indian cities/CERT-In in report titles and summaries. Mentions are not attribution and not confirmation of targeting."}))]),
+      card("Reporting mentioning India (" + ((SNAP.reports || {}).window_days || 30) + "d)", null, items.length ? h("div", null, items.map(reportItem)) : h("p", {class: "empty", text: "No collected report in the window mentions India."}))].map(function (el, i) { if (i > 2) el.style.marginTop = "14px"; return el; });
+  };
+
+  renderers.social = function () {
+    var sdata = SNAP.social || {};
+    return [h("h1", {class: "section", text: "Social & researcher intelligence"}),
+      h("p", {class: "lede", text: "Posts from configured public researcher and official accounts. All social claims are shown as unverified unless independently corroborated."}),
+      sdata.items && sdata.items.length ? h("div", null, sdata.items.map(reportItem)) : h("div", {class: "unavailable", text: sdata.note || "No social sources configured."})];
+  };
+
+  renderers.sources = function () {
+    var srcs = SNAP.sources || [];
+    var statusDot = {ok: "ok", stale: "warn", failed: "bad", not_configured: "", disabled: "", manual: "info", local_only: "info"};
+    var statusText = {ok: "Healthy", stale: "Failed · last good data kept", failed: "Failed", not_configured: "Not configured", disabled: "Disabled", manual: "Manual monitoring", local_only: "Local companion only"};
+    var labels = SNAP.claim_labels || {};
+    return [h("h1", {class: "section", text: "Sources, health & methodology"}),
+      h("p", {class: "lede", text: "Every record in ThreatIntFlux names one of these sources. Collection respects each publisher's licence: link-only sources contribute titles and links, never republished text."}),
+      card("Source registry & health", "Last run " + fmt(SNAP.generated_at, true) + ".", h("div", {class: "scroll"}, h("table", null, [h("thead", null, h("tr", null, ["Source", "Status", "Category", "Access", "Frequency", "Licence / redistribution", "Last success", "Records", "Reliability notes"].map(function (t) { return h("th", {text: t}); }))),
+        h("tbody", null, srcs.map(function (x) { return h("tr", null, [h("td", null, [x.official_url ? h("a", {href: x.official_url, text: x.name}) : x.name, x.auth_required ? h("div", {class: "meta", text: "Requires " + (x.auth_env || "credentials")}) : null]),
+          h("td", null, [h("span", {class: "chip"}, [h("span", {class: "dot " + (statusDot[x.status] || "")}), statusText[x.status] || x.status]), x.error ? h("div", {class: "meta", text: x.error}) : null]),
+          h("td", null, [x.category, " ", tier(x.trust_tier)]), h("td", {text: x.access || ""}), h("td", {text: x.frequency || ""}), h("td", null, [x.license || "", h("div", {class: "meta", text: x.redistribution || ""})]),
+          h("td", {text: fmt(x.last_success, true) || "never"}), h("td", {text: x.record_count === null || x.record_count === undefined ? "—" : num(x.record_count)}), h("td", {class: "meta", text: x.reliability || ""})]); }))]))),
+      card("Trust tiers", "Every source, report and indicator carries a tier. The tier decides how it may be used.", h("dl", {class: "kv"}, Object.keys(SNAP.trust_labels || {}).map(function (k) { return [h("dt", null, tier(k)), h("dd", {text: SNAP.trust_labels[k]})]; }))),
+      h("div", {class: "grid g2"}, [card("Evidence types", "Every item is labelled with one of these.", h("dl", {class: "kv"}, Object.keys(labels).map(function (k) { var i = h("i"); i.style.background = CLAIM_COLORS[k] || "#94a3b8"; return [h("dt", null, h("span", {class: "badge claim"}, [i, k])), h("dd", {text: labels[k]})]; }))),
+        card("Risk & date methodology", null, h("ul", {class: "meta"}, ["Severity, confidence, recency and corroboration are shown separately and never merged into one opaque score.",
+          "Confirmed exploitation comes only from CISA KEV. EPSS is a probability; CVSS is severity. Neither proves exploitation.",
+          "Corroboration = number of independent sources reporting the same development (syndicated copies are merged).",
+          "Publication, catalogue and collection dates are labelled. Incident dates are shown only when a source states one.",
+          "Missing data is shown as unknown or unavailable — never as zero. No detections does not mean safe.",
+          "IP geolocation, where a feed supplies it, is registration data and never an attacker's confirmed location or nationality.",
+          "Indicators are defanged and never fetched, resolved or executed by ThreatIntFlux."].map(function (t) { return h("li", {text: t}); })))])].map(function (el, i) { if (i > 2) el.style.marginTop = "14px"; return el; });
+  };
+
+  // ======================================================= ThreatIntFlux modules
+  var TIER_COLORS = {verified: "#22c55e", trusted: "#22d3ee", unverified: "#f5a524", untrusted: "#ef4444"};
+  function tier(t) {
+    if (!t) return null;
+    var i = h("i"); i.style.background = TIER_COLORS[t] || "#94a3b8";
+    return h("span", {class: "badge claim", title: ((SNAP.trust_labels || {})[t]) || "Trust tier"}, [i, t[0].toUpperCase() + t.slice(1)]);
+  }
+  var IOAS = [
+    {id:'IOA-01', name:'Encoded or hidden PowerShell', tech:'T1059.001', sev:'high', src:'Process creation telemetry', what:'A PowerShell process starts with an encoded or hidden-window command argument.'},
+    {id:'IOA-02', name:'Office application spawns a script host', tech:'T1204.002', sev:'high', src:'Process creation telemetry', what:'Word, Excel or Outlook starts cmd, PowerShell, wscript, cscript or mshta as a child process.'},
+    {id:'IOA-03', name:'Shadow copy deletion', tech:'T1490', sev:'critical', src:'Process creation telemetry', what:'Volume shadow copies or the backup catalogue are deleted, often just before mass file changes.'},
+    {id:'IOA-04', name:'Credential store memory access', tech:'T1003.001', sev:'critical', src:'Process access telemetry', what:'A non-system process opens the LSASS process with memory-read rights.'},
+    {id:'IOA-05', name:'Scheduled task from a user-writable path', tech:'T1053.005', sev:'high', src:'Scheduled task creation events', what:'A scheduled task runs a binary stored in a user profile, temp or public folder.'},
+    {id:'IOA-06', name:'Run-key persistence', tech:'T1547.001', sev:'medium', src:'Registry write telemetry', what:'A value is written under a Run or RunOnce key that points at a user-writable location.'},
+    {id:'IOA-07', name:'Security tooling tampered with', tech:'T1562.001', sev:'high', src:'Service and process telemetry', what:'An endpoint security service is stopped or reconfigured outside a change window.'},
+    {id:'IOA-08', name:'Fixed-interval outbound beaconing', tech:'T1071.001', sev:'high', src:'Network flow logs', what:'Repeated connections to one destination at near-constant intervals with similar payload sizes.'},
+    {id:'IOA-09', name:'Login brute force', tech:'T1110', sev:'medium', src:'Authentication logs', what:'Many failed logons from one source, or from many sources against one account, in a short window.'},
+    {id:'IOA-10', name:'First-time external RDP logon', tech:'T1021.001', sev:'high', src:'Authentication and network logs', what:'A successful remote-desktop logon from an address that has not connected before.'},
+    {id:'IOA-11', name:'Bulk archive staging', tech:'T1560', sev:'medium', src:'File access telemetry', what:'Large archives are created in a short period in a staging folder, usually before an upload.'},
+    {id:'IOA-12', name:'Upload to a file-sharing or paste service', tech:'T1567', sev:'high', src:'Proxy and DNS logs', what:'Large uploads to file-sharing or paste services from a server that does not normally use them.'},
+    {id:'IOA-13', name:'Burst of service-ticket requests', tech:'T1558.003', sev:'high', src:'Domain controller security events', what:'Many service-ticket requests for service accounts in a short window, using legacy encryption.'},
+    {id:'IOA-14', name:'Domain trust enumeration', tech:'T1482', sev:'medium', src:'Command and LDAP telemetry', what:'Domain trust or controller enumeration commands run from an ordinary workstation.'},
+    {id:'IOA-15', name:'Web server spawns a shell', tech:'T1505.003', sev:'high', src:'Web server logs and process telemetry', what:'A web server worker process starts a command interpreter. This often points to a web shell.'},
+    {id:'IOA-16', name:'Attachment opened, then process launched', tech:'T1566.001', sev:'high', src:'Mail gateway and process telemetry', what:'A macro-enabled or archive attachment is opened and a new process starts within minutes.'},
+    {id:'IOA-17', name:'Remote download with a built-in utility', tech:'T1105', sev:'medium', src:'Process creation telemetry', what:'certutil or bitsadmin fetches a file from a remote URL.'},
+    {id:'IOA-18', name:'Lateral movement over admin shares', tech:'T1021.002', sev:'high', src:'SMB and service-creation events', what:'A write to an administrative share on one host is followed by a service being created on another.'},
+  ];
+  function techMatch(id, t) { return id === t || id.split(".")[0] === t || t.split(".")[0] === id; }
+
+  renderers.ioas = function () {
+    var at = SNAP.attack || {}, reports = (SNAP.reports || {}).items || [], techs = byId(at.techniques || []);
+    var rows = IOAS.map(function (a) {
+      var cites = reports.filter(function (r) { return (r.attack_ids || []).some(function (x) { return techMatch(x, a.tech); }); });
+      var recent = cites.filter(function (r) { return within(r.published_at || r.collected_at, 7); }).length;
+      var groups = (at.groups || []).filter(function (g) { return (g.techniques || []).some(function (x) { return techMatch(x, a.tech); }); });
+      return {a: a, cites: cites, recent: recent, groups: groups, tech: techs[a.tech] || techs[a.tech.split(".")[0]]};
+    });
+    var observed = rows.filter(function (r) { return r.cites.length; }).length;
+    var tbody = h("tbody", null, rows.map(function (r) {
+      var cov = r.cites.length ? h("span", {class: "badge claim"}, [h("i"), "Observed in reporting"]) : r.groups.length ? h("span", {class: "badge", text: "Reference only"}) : h("span", {class: "meta", text: "No intel"});
+      if (r.cites.length) cov.firstChild.style.background = "#22c55e";
+      return h("tr", null, [h("td", {class: "nowrap", text: r.a.id}), h("td", null, [h("div", {class: "title", text: r.a.name}), h("div", {class: "meta", text: r.a.what})]),
+        h("td", {class: "nowrap"}, r.tech ? h("a", {href: r.tech.url, text: r.a.tech}) : [h("span", {text: r.a.tech}), h("div", {class: "meta", text: "Not in ATT&CK " + (at.version || "")})]), h("td", null, h("span", {class: "badge", text: r.a.sev})),
+        h("td", {class: "meta", text: r.a.src}), h("td", {text: r.recent + " / " + r.cites.length}), h("td", {text: r.groups.length}), h("td", null, cov)]);
+    }));
+    return [h("h1", {class: "section", text: "Indicators of attack (IOAs)"}),
+      h("p", {class: "lede", text: "Behaviours to hunt for, with the telemetry each needs and its ATT&CK technique. They are descriptions, not detection code: adapt them to your logging and rule language. Coverage shows whether current reporting cites the technique, and how many ATT&CK-documented groups use it."}),
+      h("div", {class: "grid g-metrics"}, [h("div", {class: "card metric"}, [h("div", {class: "k", text: "IOAs defined"}), h("div", {class: "v", text: IOAS.length})]),
+        h("div", {class: "card metric"}, [h("div", {class: "k", text: "Technique cited in reporting (30d)"}), h("div", {class: "v", text: observed + " / " + IOAS.length})]),
+        h("div", {class: "card metric"}, [h("div", {class: "k", text: "Citations in the last 7 days"}), h("div", {class: "v", text: rows.reduce(function (s, r) { return s + r.recent; }, 0)})])]),
+      card(null, null, [h("div", {class: "filters"}, [h("button", {class: "btn small", text: "Export IOAs (CSV)", onclick: function () {
+          download("threatintflux-ioas.csv", "text/csv", ["id,name,technique,severity,data_source,description,reports_7d,reports_30d,groups_using"].concat(rows.map(function (r) {
+            return [r.a.id, r.a.name, r.a.tech, r.a.sev, r.a.src, r.a.what, r.recent, r.cites.length, r.groups.length].map(csvCell).join(","); })).join("\n")); }})]),
+        h("div", {class: "scroll"}, h("table", null, [h("thead", null, h("tr", null, ["ID", "Behaviour to hunt", "ATT&CK", "Severity", "Data source", "Reports (7d / 30d)", "Groups using", "Coverage"].map(function (t) { return h("th", {text: t}); }))), tbody]))])]
+      .map(function (el, i) { if (i > 1) el.style.marginTop = "14px"; return el; });
+  };
+
+  // Foresight: least-squares trend on the last 8 weekly counts, band ±1.96 × residual standard error.
+  function weekStart(d) { var x = new Date(d); var day = (x.getUTCDay() + 6) % 7; x.setUTCHours(0, 0, 0, 0); x.setUTCDate(x.getUTCDate() - day); return x.toISOString().slice(0, 10); }
+  function ols(y) {
+    var n = y.length; if (n < 3) return null;
+    var mx = (n - 1) / 2, my = y.reduce(function (a, b) { return a + b; }, 0) / n, sxx = 0, sxy = 0, sse = 0, i;
+    for (i = 0; i < n; i++) { sxx += Math.pow(i - mx, 2); sxy += (i - mx) * (y[i] - my); }
+    var b = sxy / sxx, a = my - b * mx;
+    for (i = 0; i < n; i++) sse += Math.pow(y[i] - (a + b * i), 2);
+    return {a: a, b: b, se: n > 2 ? Math.sqrt(sse / (n - 2)) : 0, n: n};
+  }
+  function forecast(y, horizon, window) {
+    var yy = y.slice(-(window || 8)), f = ols(yy); if (!f) return null;
+    var out = [];
+    for (var k = 1; k <= (horizon || 4); k++) { var x = yy.length - 1 + k, yhat = Math.max(0, f.a + f.b * x); out.push({yhat: yhat, lo: Math.max(0, yhat - 1.96 * f.se), hi: yhat + 1.96 * f.se}); }
+    return {a: f.a, b: f.b, se: f.se, n: f.n, out: out};
+  }
+  function forecastChart(labels, actual, fc, unit) {
+    var W = 760, H = 210, pl = 34, pr = 8, pt = 10, pb = 24, n = labels.length + (fc ? fc.out.length : 0);
+    var vals = actual.concat(fc ? fc.out.map(function (o) { return o.hi; }) : []);
+    var max = Math.max.apply(null, vals.concat([1])), step = niceStep(max); max = Math.ceil(max / step) * step;
+    var bw = (W - pl - pr) / n, y = function (v) { return pt + (H - pt - pb) * (1 - v / max); };
+    var svg = s("svg", {class: "chart", viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "Weekly counts with projection"});
+    for (var g = 0; g <= max; g += step) { svg.appendChild(s("line", {x1: pl, x2: W - pr, y1: y(g), y2: y(g), stroke: "var(--grid)"})); svg.appendChild(s("text", {x: pl - 6, y: y(g) + 3, "text-anchor": "end"}, [String(g)])); }
+    actual.forEach(function (v, i) {
+      var r = s("rect", {x: pl + i * bw + bw * .15, y: y(v), width: bw * .7, height: Math.max(0, H - pb - y(v)), rx: 3, fill: "var(--chart)"});
+      r.addEventListener("mousemove", function (e) { showTip(e, "Week of " + labels[i] + ": " + v + " " + unit); }); r.addEventListener("mouseleave", hideTip);
+      svg.appendChild(r);
+      if (i % Math.ceil(n / 8) === 0) svg.appendChild(s("text", {x: pl + i * bw + bw / 2, y: H - 7, "text-anchor": "middle"}, [labels[i].slice(5)]));
+    });
+    if (fc) fc.out.forEach(function (o, k) {
+      var i = actual.length + k, x = pl + i * bw;
+      svg.appendChild(s("rect", {x: x + bw * .15, y: y(o.hi), width: bw * .7, height: Math.max(1, y(o.lo) - y(o.hi)), fill: "var(--amber)", opacity: .22, rx: 3}));
+      var c = s("rect", {x: x + bw * .15, y: y(o.yhat) - 1.5, width: bw * .7, height: 3, fill: "var(--amber)"});
+      c.addEventListener("mousemove", function (e) { showTip(e, "Projection +" + (k + 1) + " wk: " + o.yhat.toFixed(1) + " (band " + o.lo.toFixed(1) + "–" + o.hi.toFixed(1) + ")"); }); c.addEventListener("mouseleave", hideTip);
+      svg.appendChild(c); svg.appendChild(s("text", {x: x + bw / 2, y: H - 7, "text-anchor": "middle"}, ["+" + (k + 1)]));
+    });
+    var leg = h("div", {class: "legend"}, [h("span", null, [h("i"), "Actual weekly count"]), h("span", null, [h("i"), "Projection and 95% band"])]);
+    leg.children[0].firstChild.style.background = "var(--chart)"; leg.children[1].firstChild.style.background = "var(--amber)";
+    return h("div", null, [svg, leg]);
+  }
+  function foresightCard(title, labels, values, unit, note) {
+    if (values.length < 3) return card(title, null, h("p", {class: "empty", text: "Fewer than three weeks of dated data, so no projection is made. " + (note || "")}));
+    var fc = forecast(values, 4, 8), dir = !fc ? "" : Math.abs(fc.b) < .25 ? "roughly flat" : fc.b > 0 ? "rising (about +" + fc.b.toFixed(1) + " per week)" : "falling (about " + fc.b.toFixed(1) + " per week)";
+    return card(title, "Trend on the last " + Math.min(8, values.length) + " weeks: " + dir + ". " + (note || ""), forecastChart(labels, values, fc, unit));
+  }
+  renderers.foresight = function () {
+    var out = [h("h1", {class: "section", text: "Foresight"}),
+      h("p", {class: "lede", text: "Least-squares trend on the last 8 weekly counts, projected 4 weeks ahead with a band of ±1.96 × the residual standard error. It shows direction and rough scale for capacity planning. It does not predict specific attacks, it assumes the recent trend continues, and changes in source reporting can move it without any change in real activity."})];
+    var kev = (SNAP.vulnerabilities || {}).kev, cards = [];
+    if (kev) {
+      var wk = {}; (kev.daily_additions || []).forEach(function (d) { var w = weekStart(d.date + "T00:00:00Z"); wk[w] = (wk[w] || 0) + d.count; });
+      var keys = Object.keys(wk).sort(); if (keys.length && keys[keys.length - 1] === weekStart(new Date())) keys.pop(); // drop the incomplete current week
+      if (keys.length && new Date(keys[0]) < new Date(kev.daily_additions[0].date)) keys.shift(); // and a partial first week
+      cards.push(foresightCard("CISA KEV additions per week", keys, keys.map(function (k) { return wk[k]; }), "CVEs", "KEV is a complete catalogue, so weekly counts are exact."));
+    }
+    var hist = (SNAP.history || {}).daily || [], hw = {}, hdays = {};
+    hist.forEach(function (d) { if (d.reports_collected === null || d.reports_collected === undefined) return; var w = weekStart(d.date + "T00:00:00Z"); hw[w] = (hw[w] || 0) + d.reports_collected; hdays[w] = (hdays[w] || 0) + 1; });
+    var full = Object.keys(hw).sort().filter(function (w) { return hdays[w] >= 6; });
+    cards.push(foresightCard("Reports and advisories collected per week", full, full.map(function (k) { return hw[k]; }), "reports", "Counts only weeks with at least 6 daily runs."));
+    var rw = SNAP.ransomware || {};
+    if (rw.available && (rw.weekly || []).length) {
+      var rk = rw.weekly.map(function (x) { return x.week; }).filter(function (w) { return w !== weekStart(new Date()); });
+      var rmap = byId(rw.weekly, "week");
+      cards.push(foresightCard("Ransomware leak-site claims per week (unverified)", rk, rk.map(function (k) { return rmap[k].count; }), "claims", "Claims are the groups' own posts."));
+    }
+    out.push(h("div", {class: "grid g2"}, cards));
+    var reports = (SNAP.reports || {}).items || [], cur = {}, prev = {};
+    reports.forEach(function (r) { var age = (Date.now() - new Date(r.published_at || r.collected_at)) / 86400000; (r.attack_ids || []).forEach(function (t) { if (age <= 7) cur[t] = (cur[t] || 0) + 1; else if (age <= 14) prev[t] = (prev[t] || 0) + 1; }); });
+    var mom = Object.keys(Object.assign({}, cur, prev)).map(function (t) { return {t: t, d: (cur[t] || 0) - (prev[t] || 0), c: cur[t] || 0, p: prev[t] || 0}; }).sort(function (a, b) { return b.d - a.d; });
+    var techs = byId((SNAP.attack || {}).techniques || []);
+    out.push(card("Technique momentum", "Reports citing each technique in the last 7 days versus the 7 days before.", mom.length ? h("div", {class: "scroll"}, h("table", null, [h("thead", null, h("tr", null, ["Technique", "Last 7d", "Previous 7d", "Change"].map(function (t) { return h("th", {text: t}); }))),
+      h("tbody", null, mom.slice(0, 15).map(function (m) { return h("tr", null, [h("td", {text: m.t + " " + ((techs[m.t] || {}).name || "")}), h("td", {text: m.c}), h("td", {text: m.p}), h("td", {text: (m.d > 0 ? "+" : "") + m.d})]); }))]))
+      : h("p", {class: "empty", text: "No technique IDs were cited in collected reports in the last 14 days."})));
+    out.slice(2).forEach(function (el) { el.style.marginTop = "14px"; });
+    return out;
+  };
+
+  renderers.ransomware = function () {
+    var rw = SNAP.ransomware || {};
+    var out = [h("h1", {class: "section", text: "Ransomware leak-site claims"}), h("p", {class: "lede", text: rw.method || ""})];
+    if (!rw.available) { out.push(h("div", {class: "unavailable", text: rw.note || "Leak-site claims are not available in this snapshot."})); return out; }
+    out.push(h("div", {class: "grid g-metrics"}, [["Claims (" + rw.window_days + "d)", rw.total], ["Claims (24h)", rw.last_24h], ["Claims naming India", rw.india_count]].map(function (m) {
+      return h("div", {class: "card metric"}, [h("div", {class: "k", text: m[0]}), h("div", {class: "v", text: num(m[1])})]); })));
+    out.push(h("div", {class: "grid g3"}, [card("Most active groups", "By number of claims.", hbars((rw.groups || []).map(function (g) { return {label: g.group, value: g.count}; }))),
+      card("Victim country (as listed)", "Country given in the listing. Not a confirmed victim location.", hbars((rw.countries || []).slice(0, 12).map(function (c) { return {label: c.code, value: c.count}; }))),
+      card("Victim sector (as listed)", null, hbars((rw.sectors || []).slice(0, 12).map(function (c) { return {label: c.sector, value: c.count}; })))]));
+    if ((rw.claims || []).length) out.push(card("Claims (local edition only)", "Unverified. Do not download, republish or act on a listing as if confirmed; validate with the organisation or CERT-In first.",
+      h("div", {class: "scroll"}, h("table", null, [h("thead", null, h("tr", null, ["Group", "Listed victim (claim)", "Country", "Sector", "Discovered", ""].map(function (t) { return h("th", {text: t}); }))),
+        h("tbody", null, rw.claims.map(function (c) { return h("tr", null, [h("td", {text: c.group}), h("td", {text: c.victim || "undisclosed"}), h("td", {text: c.country || "—"}), h("td", {text: c.sector || "—"}), h("td", {text: fmt(c.discovered, true) || "not reported"}), h("td", null, c.url ? h("a", {href: c.url, text: "ransomware.live"}) : null)]); }))]))));
+    else if (rw.note) out.push(h("p", {class: "meta", text: rw.note}));
+    out.slice(3).forEach(function (el) { el.style.marginTop = "14px"; });
+    return out;
+  };
+
+  // Printable executive and technical reports (print to PDF from the browser).
+  renderers.print = function (params) {
+    var win = (params && params.days) || 7, kind = (params && params.kind) || "executive";
+    var ws = h("select", {"aria-label": "Window"}, [[1, "Last 24 hours"], [7, "Last 7 days"], [30, "Last 30 days"]].map(function (o) { return h("option", {value: o[0], text: o[1]}); })); ws.value = String(win);
+    var ks = h("select", {"aria-label": "Report type"}, [["executive", "Executive brief"], ["technical", "Technical report"]].map(function (o) { return h("option", {value: o[0], text: o[1]}); })); ks.value = kind;
+    var redraw = function () { go("print", {days: Number(ws.value), kind: ks.value}); };
+    ws.addEventListener("change", redraw); ks.addEventListener("change", redraw);
+    var doc = kind === "technical" ? technicalReport(win) : executiveReport(win);
+    return [h("h1", {class: "section", text: "Reports"}), h("p", {class: "lede", text: "Executive and technical reports built from this snapshot. Use Print to save as PDF. Every statement is attributed; nothing is generated beyond the data."}),
+      h("div", {class: "filters"}, [ks, ws, h("button", {class: "btn primary", text: "Print / save as PDF", onclick: function () { document.body.classList.add("printing"); window.print(); setTimeout(function () { document.body.classList.remove("printing"); }, 500); }})]), doc];
+  };
+  function windowData(days) {
+    var since = Date.now() - days * 86400000, kev = ((SNAP.vulnerabilities || {}).kev || {}).recent || [];
+    var cut = new Date(since).toISOString().slice(0, 10);
+    return {kev: kev.filter(function (k) { return (k.date_added || "") >= cut; }),
+      reports: ((SNAP.reports || {}).items || []).filter(function (r) { return new Date(r.published_at || r.collected_at).getTime() >= since; }),
+      iocs: ((SNAP.iocs || {}).items || []).filter(function (i) { return new Date(i.collected_at).getTime() >= since; })};
+  }
+  function docSection(title, body) { return h("section", {class: "docsec"}, [h("h2", {text: title}), body]); }
+  function docHead(title, days) {
+    return h("header", null, [h("h1", {text: title}), h("p", {class: "meta", text: "ThreatIntFlux · window: last " + (days === 1 ? "24 hours" : days + " days") + " · snapshot " + fmt(SNAP.generated_at, true) + " · " + ((SNAP.generator || {}).mode || "") + " mode"})]);
+  }
+  function executiveReport(days) {
+    var d = windowData(days), multi = d.reports.filter(function (r) { return r.source_count > 1; }), ransom = d.kev.filter(function (k) { return k.ransomware_use === "Known"; });
+    var vend = {}; d.kev.forEach(function (k) { vend[k.vendor] = (vend[k.vendor] || 0) + 1; });
+    var topV = Object.keys(vend).sort(function (a, b) { return vend[b] - vend[a]; }).slice(0, 5);
+    var rw = SNAP.ransomware || {}, findings = [];
+    var haveReports = (SNAP.sources || []).some(function (x) { return ["government", "vendor", "psirt", "news", "community"].indexOf(x.category) >= 0 && (x.status === "ok" || x.status === "stale"); });
+    if (d.kev.length) findings.push("CISA confirmed exploitation of " + d.kev.length + " additional vulnerabilit" + (d.kev.length === 1 ? "y" : "ies") + (topV.length ? ", most often in products from " + topV.join(", ") : "") + "." + (ransom.length ? " " + ransom.length + " are known to be used in ransomware campaigns." : ""));
+    if (d.reports.length) findings.push(d.reports.length + " report(s) and advisories were collected" + (multi.length ? "; " + multi.length + " development(s) were reported by more than one independent source" : "") + ".");
+    if (rw.available && rw.total) findings.push("Ransomware groups posted " + rw.total + " leak-site claims in the last " + rw.window_days + " days (unverified)" + ((rw.groups || [])[0] ? "; most active: " + rw.groups.slice(0, 3).map(function (g) { return g.group; }).join(", ") : "") + ".");
+    if (!haveReports) findings.push("No CERT, vendor or news source could be collected for this snapshot, so reporting-based findings are unavailable rather than absent.");
+    if (!findings.length) findings.push("Insufficient new intelligence in this window. No developments are reported rather than inferred.");
+    var actions = d.kev.slice(0, 6).map(function (k) { return k.cve + " (" + k.vendor + " " + k.product + "): " + (k.required_action || "see CISA KEV") + (k.due_date ? " Federal due date " + k.due_date + "." : ""); });
+    var observed = IOAS.filter(function (a) { return d.reports.some(function (r) { return (r.attack_ids || []).some(function (x) { return techMatch(x, a.tech); }); }); });
+    observed.forEach(function (a) { actions.push("Hunt: " + a.id + " " + a.name + " (" + a.tech + "), cited in current reporting."); });
+    var gaps = (SNAP.sources || []).filter(function (x) { return x.status === "failed" || x.status === "stale" || x.status === "not_configured"; }).map(function (x) { return x.name + ": " + (x.status === "not_configured" ? "not configured" : "collection failed"); });
+    return h("article", {class: "card printable"}, [docHead("Executive threat brief", days),
+      docSection("Key figures", h("ul", null, [["KEV additions (confirmed exploitation)", d.kev.length], ["…with known ransomware use", ransom.length], ["Reports and advisories", haveReports ? d.reports.length : "unavailable (no report source collected)"], ["Multi-source developments", haveReports ? multi.length : "unavailable"],
+        ["Listed indicators", (SNAP.iocs || {}).available ? d.iocs.length : "unavailable"], ["Leak-site claims (" + (rw.window_days || 30) + "d, unverified)", rw.available ? rw.total : "unavailable"]].map(function (x) { return h("li", {text: x[0] + ": " + x[1]}); }))),
+      docSection("Findings", h("ul", null, findings.map(function (t) { return h("li", {text: t}); }))),
+      docSection("Recommended actions", actions.length ? h("ol", null, actions.map(function (t) { return h("li", {text: t}); })) : h("p", {class: "empty", text: "No source-attributed actions in this window."})),
+      docSection("Intelligence gaps", gaps.length ? h("ul", null, gaps.map(function (t) { return h("li", {text: t}); })) : h("p", {text: "All automated sources succeeded."})),
+      h("p", {class: "meta", text: "Actions quote CISA's required action or map observed ATT&CK techniques to ThreatIntFlux IOAs. Severity is the source's rating, not an assessment of impact on your organisation."})]);
+  }
+  function technicalReport(days) {
+    var d = windowData(days), table = function (head, rows) { return rows.length ? h("table", null, [h("thead", null, h("tr", null, head.map(function (t) { return h("th", {text: t}); }))), h("tbody", null, rows.map(function (r) { return h("tr", null, r.map(function (c) { return h("td", {class: /^(CVE-|T\d)/.test(String(c)) ? "mono" : null, text: c === null || c === undefined ? "—" : c}); })); }))]) : h("p", {class: "empty", text: "Nothing in this window."}); };
+    var fam = {}; d.iocs.forEach(function (i) { if (i.malware) fam[i.malware] = (fam[i.malware] || 0) + 1; });
+    var obs = {}; d.reports.forEach(function (r) { (r.attack_ids || []).forEach(function (t) { obs[t] = (obs[t] || 0) + 1; }); });
+    return h("article", {class: "card printable"}, [docHead("Technical threat report", days),
+      docSection("Exploited vulnerabilities (CISA KEV)", table(["CVE", "Vendor / product", "Added", "Ransomware", "EPSS", "CVSS"], d.kev.map(function (k) { return [k.cve, k.vendor + " " + k.product, k.date_added, k.ransomware_use, k.epss ? (k.epss.epss * 100).toFixed(1) + "%" : "n/a", k.cvss ? k.cvss.score + " v" + k.cvss.version : "n/a"]; }))),
+      docSection("Reports and advisories", table(["Published", "Source", "Trust", "Title", "CVEs", "ATT&CK", "Actors named"], d.reports.slice(0, 80).map(function (r) { return [fmt(r.published_at) || "n/r", r.source_name, r.trust_tier, r.title, (r.cves || []).join(" "), (r.attack_ids || []).join(" "), [].concat(r.named_actors || [], r.actors || []).join(", ")]; }))),
+      docSection("ATT&CK techniques cited", table(["Technique", "Reports", "Related IOAs"], Object.keys(obs).sort(function (a, b) { return obs[b] - obs[a]; }).map(function (t) { return [t, obs[t], IOAS.filter(function (a) { return techMatch(t, a.tech); }).map(function (a) { return a.id; }).join(" ")]; }))),
+      docSection("Indicator activity", (SNAP.iocs || {}).available ? table(["Malware family", "Listed indicators"], Object.keys(fam).sort(function (a, b) { return fam[b] - fam[a]; }).slice(0, 20).map(function (f) { return [f, fam[f]]; })) : h("p", {class: "empty", text: "IOC feeds unavailable in this snapshot."})),
+      docSection("Source health", table(["Source", "Tier", "Status", "Last success"], (SNAP.sources || []).map(function (x) { return [x.name, x.trust_tier, x.status, fmt(x.last_success, true) || "never"]; }))),
+      h("p", {class: "meta", text: "Indicators are not listed in printed reports; export them defanged from the IOC explorer."})]);
+  }
+
+  // STIX 2.1 exports (indicators are refanged inside STIX patterns, which require real values).
+  function refang(v) { return String(v).replace(/\[\.\]/g, ".").replace(/\[:\]/g, ":").replace(/^hxxp/i, "http").replace(/^fxp/i, "ftp").replace("[://]", "://"); }
+  function uuid4() { if (window.crypto && crypto.randomUUID) return crypto.randomUUID(); var b = new Uint8Array(16); crypto.getRandomValues(b); b[6] = b[6] & 15 | 64; b[8] = b[8] & 63 | 128; var x = Array.prototype.map.call(b, function (n) { return ("0" + n.toString(16)).slice(-2); }).join(""); return x.slice(0, 8) + "-" + x.slice(8, 12) + "-" + x.slice(12, 16) + "-" + x.slice(16, 20) + "-" + x.slice(20); }
+  function stixPattern(type, v) {
+    var q = String(v).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    return {ipv4: "[ipv4-addr:value = '" + q + "']", ipv6: "[ipv6-addr:value = '" + q + "']", domain: "[domain-name:value = '" + q + "']", url: "[url:value = '" + q + "']",
+      md5: "[file:hashes.MD5 = '" + q + "']", sha1: "[file:hashes.'SHA-1' = '" + q + "']", sha256: "[file:hashes.'SHA-256' = '" + q + "']"}[type] || null;
+  }
+  function stixIdentity() { return {type: "identity", spec_version: "2.1", id: "identity--" + uuid4(), created: new Date().toISOString(), modified: new Date().toISOString(), name: "ThreatIntFlux", identity_class: "system"}; }
+  function exportStixIndicators(items) {
+    var now = new Date().toISOString(), ident = stixIdentity(), conf = {verified: 85, trusted: 70, unverified: 40, untrusted: 10}, objects = [ident];
+    items.forEach(function (i) {
+      var pat = stixPattern(i.type, refang(i.value)); if (!pat) return;
+      objects.push({type: "indicator", spec_version: "2.1", id: "indicator--" + uuid4(), created_by_ref: ident.id, created: now, modified: now,
+        name: (i.malware || i.threat || i.type) + " (" + i.source_name + ")", pattern: pat, pattern_type: "stix", valid_from: i.first_seen || i.collected_at,
+        indicator_types: ["malicious-activity"], confidence: conf[i.trust_tier] || 50, labels: [i.threat, i.malware].filter(Boolean),
+        external_references: [i.reference ? {source_name: i.source_name, url: i.reference} : {source_name: i.source_name}]});
+    });
+    download("threatintflux-indicators-stix21.json", "application/json", JSON.stringify({type: "bundle", id: "bundle--" + uuid4(), objects: objects}, null, 1));
+  }
+  function exportStixKev() {
+    var now = new Date().toISOString(), ident = stixIdentity(), objects = [ident];
+    (((SNAP.vulnerabilities || {}).kev || {}).recent || []).forEach(function (k) {
+      objects.push({type: "vulnerability", spec_version: "2.1", id: "vulnerability--" + uuid4(), created_by_ref: ident.id, created: now, modified: now, name: k.cve,
+        description: (k.name || "") + ". Listed in CISA KEV on " + k.date_added + ". Known ransomware use: " + k.ransomware_use + ".",
+        external_references: [{source_name: "cve", external_id: k.cve}, {source_name: "CISA KEV", url: "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"}]});
+    });
+    download("threatintflux-kev-stix21.json", "application/json", JSON.stringify({type: "bundle", id: "bundle--" + uuid4(), objects: objects}, null, 1));
+  }
+
+  // Settings: snapshot import/export and the local companion.
+  var COMPANION = {available: false, status: null};
+  function companionCheck(cb) {
+    if (!/^(127\.0\.0\.1|localhost)$/.test(location.hostname) || location.protocol !== "http:") { if (cb) cb(); return; }
+    fetch("api/status", {cache: "no-store", credentials: "omit"}).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (d) { COMPANION = {available: true, status: d}; if (cb) cb(); }).catch(function () { COMPANION = {available: false, status: null}; if (cb) cb(); });
+  }
+  function companionSync(btn, msg) {
+    btn.disabled = true; msg.textContent = "Collecting live intelligence… this can take a few minutes.";
+    fetch("api/sync", {method: "POST", headers: {"X-TIF": "1"}, cache: "no-store", credentials: "omit"}).then(function (r) { return r.json().then(function (d) { return {ok: r.ok, d: d}; }); })
+      .then(function (res) { btn.disabled = false; msg.textContent = res.ok ? "Sync finished: snapshot " + (res.d.generated_at || "") + ". Loading…" : "Sync failed: " + (res.d.error || "unknown error") + ". Your current snapshot is kept."; if (res.ok) refresh(true); })
+      .catch(function () { btn.disabled = false; msg.textContent = "The companion did not respond. Your current snapshot is kept."; });
+  }
+  renderers.settings = function () {
+    var fileIn = h("input", {type: "file", accept: "application/json,.json", "aria-label": "Snapshot file"}), msg = h("p", {class: "meta"});
+    fileIn.addEventListener("change", function () {
+      var f = fileIn.files && fileIn.files[0]; if (!f) return;
+      var reader = new FileReader();
+      reader.onload = function () { try { var d = JSON.parse(reader.result); if (!plausible(d)) throw new Error("not a ThreatIntFlux snapshot (schema 1.0)"); SNAP = d; SOURCE_MODE = "imported"; ENDPOINT_STATE = {state: "imported", message: "Loaded from " + f.name + "."}; renderAll(); go("overview"); }
+        catch (e) { msg.textContent = "Import refused: " + e.message + ". The current snapshot is unchanged."; } };
+      reader.readAsText(f);
+    });
+    var syncMsg = h("p", {class: "meta"}), syncBtn = h("button", {class: "btn primary", text: "Sync live intel"});
+    syncBtn.addEventListener("click", function () { companionSync(syncBtn, syncMsg); });
+    var comp = h("div");
+    companionCheck(function () {
+      comp.textContent = "";
+      if (COMPANION.available) {
+        var keys = (COMPANION.status || {}).keys || {};
+        add(comp, [h("p", null, [h("span", {class: "chip"}, [h("span", {class: "dot ok"}), "Local companion connected"])]),
+          h("p", {class: "meta", text: "Keys configured on this machine (values never leave it): " + (Object.keys(keys).map(function (k) { return k + (keys[k] ? " ✓" : " ✗"); }).join(" · ") || "none reported")}),
+          syncBtn, syncMsg]);
+      } else add(comp, [h("p", {class: "meta", text: "Not running through the local companion. To collect live intel on your own machine, including the personal-use sources (ransomware.live, your OTX pulses), run: python3 serve.py and open http://127.0.0.1:8787/."})]);
+    });
+    return [h("h1", {class: "section", text: "Settings"}), h("div", {class: "grid g2"}, [
+      card("Local companion", "Live sync on your machine. The browser never contacts the sources; API keys stay in environment variables.", comp),
+      card("Snapshot", "Edition: " + (SNAP.edition || "public") + " · generated " + fmt(SNAP.generated_at, true), [
+        h("p", {class: "meta", text: "Import a ThreatIntFlux snapshot (data/latest.json) to view it offline. It is validated before use."}), fileIn, msg,
+        h("div", {class: "filters"}, [h("button", {class: "btn", text: "Export snapshot (JSON)", onclick: function () { download("threatintflux-snapshot-" + SNAP.generated_at.slice(0, 10) + ".json", "application/json", JSON.stringify(SNAP)); }}),
+          h("button", {class: "btn", text: "KEV as STIX 2.1", onclick: exportStixKev}), h("button", {class: "btn", text: "Navigator layer", onclick: function () { go("attack"); }})])]),
+      card("Display", null, [h("p", {class: "meta", text: "Times are shown in " + TZ + ". Theme and presentation mode are in the top bar; press / to search."})])])];
+  };
+
+  // ------------------------------------------------------------------ search
+  function searchAll(q) {
+    q = lower(q).trim(); if (q.length < 2) return [];
+    var out = [], push = function (group, label, sub, fn) { out.push({group: group, label: label, sub: sub, fn: fn}); };
+    ((SNAP.vulnerabilities || {}).kev || {}).recent && SNAP.vulnerabilities.kev.recent.forEach(function (k) { if (lower([k.cve, k.vendor, k.product, k.name].join(" ")).indexOf(q) >= 0) push("Exploited vulnerabilities", k.cve + " — " + k.vendor + " " + k.product, "Added to KEV " + k.date_added, function () { go("vulns", {vendor: k.vendor}); }); });
+    ((SNAP.reports || {}).items || []).forEach(function (r) { if (lower([r.title, r.source_name, (r.cves || []).join(" "), (r.actors || []).join(" ")].join(" ")).indexOf(q) >= 0) push("Reports", r.title, r.source_name, function () { go("reports", {q: q}); }); });
+    var at = SNAP.attack || {};
+    (at.groups || []).forEach(function (g) { if (lower([g.name, g.id, (g.aliases || []).join(" ")].join(" ")).indexOf(q) >= 0) push("Threat groups", g.name + " (" + g.id + ")", (g.aliases || []).slice(0, 4).join(", "), function () { go("actors", {q: g.name}); }); });
+    (at.techniques || []).forEach(function (t) { if (lower(t.id + " " + t.name).indexOf(q) >= 0) push("ATT&CK techniques", t.id + " " + t.name, (t.tactics || []).join(", "), function () { var u = safeHref(t.url); if (u) window.open(u, "_blank", "noopener,noreferrer"); }); });
+    ((SNAP.iocs || {}).items || []).forEach(function (i) { if (lower(i.value + " " + (i.malware || "")).indexOf(q) >= 0) push("Indicators (defanged)", i.value, i.source_name, function () { go("iocs", {family: q}); }); });
+    return out;
+  }
+  function wireSearch() {
+    var input = document.getElementById("q"), box = document.getElementById("results");
+    input.addEventListener("input", function () {
+      var res = searchAll(input.value); box.textContent = "";
+      if (input.value.trim().length < 2) { box.hidden = true; return; }
+      if (!res.length) box.appendChild(h("p", {class: "empty", text: "No matches in this snapshot."}));
+      var groups = {}; res.forEach(function (r) { (groups[r.group] = groups[r.group] || []).push(r); });
+      Object.keys(groups).forEach(function (g) {
+        box.appendChild(h("h4", {text: g + " (" + groups[g].length + ")"}));
+        groups[g].slice(0, 8).forEach(function (r) { box.appendChild(h("button", {onclick: function () { box.hidden = true; r.fn(); }}, [h("div", {class: "title mono", text: r.label}), h("div", {class: "meta", text: r.sub || ""})])); });
+      });
+      box.hidden = false;
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "/" && document.activeElement !== input && !/input|select|textarea/i.test((document.activeElement || {}).tagName || "")) { e.preventDefault(); input.focus(); }
+      if (e.key === "Escape") { box.hidden = true; }
+    });
+    document.addEventListener("click", function (e) { if (!box.contains(e.target) && e.target !== input) box.hidden = true; });
+  }
+
+  // -------------------------------------------------------------- navigation
+  function go(section, params) {
+    current = section;
+    Array.prototype.forEach.call(document.querySelectorAll("#tabs button"), function (b) { b.setAttribute("aria-selected", b.dataset.id === section ? "true" : "false"); });
+    var main = document.getElementById("main"); main.textContent = "";
+    add(main, banners());
+    try { add(main, renderers[section](params || {})); }
+    catch (err) { main.appendChild(h("div", {class: "notice bad"}, [h("b", {text: "This section could not be rendered. "}), String(err && err.message || err)])); if (window.console) console.error(err); }
+    try { if (history.replaceState) history.replaceState(null, "", "#" + section); } catch (e) { /* some browsers refuse this for file:// pages */ }
+    window.scrollTo(0, 0);
+  }
+  function renderAll() {
+    TZ = SNAP.timezone || TZ;
+    var tabs = document.getElementById("tabs"); tabs.textContent = "";
+    SECTIONS.forEach(function (sec) { tabs.appendChild(h("button", {role: "tab", "data-id": sec[0], text: sec[1], onclick: function () { go(sec[0]); }})); });
+    renderStatus();
+    var f = document.getElementById("footer"); f.textContent = "";
+    add(f, [h("div", {class: "suite"}, ["Part of the ", h("a", {href: "https://iamjammie.github.io/FluxHunt/suite.html", text: "iamjammie Hunt suite"}), ": ",
+        [["Hunt-Sage", "https://github.com/iamjammie/hunt-sage"], ["FluxHunt", "https://github.com/iamjammie/FluxHunt"], ["HostHunt", "https://github.com/iamjammie/HostHunt"], ["HostVigil", "https://github.com/iamjammie/HostVigil"],
+         ["ADHuntX", "https://github.com/iamjammie/ADHuntX"], ["Sentinel Matrix", "https://github.com/iamjammie/Sentinel-Matrix"], ["TTP NEXUS", "https://github.com/iamjammie/TTP-Nexus"], ["ThreatIntFlux", "https://github.com/iamjammie/ThreatIntFlux"],
+         ["PhotonWire", "https://github.com/iamjammie/PhotonWire"], ["SPECTRA", "https://github.com/iamjammie/SPECTRA---Space-Cyber-Framework"]].map(function (x, i) { return [i ? " · " : "", h("a", {href: x[1], text: x[0]})]; })]),
+      "ThreatIntFlux · snapshot " + SNAP.generated_at + " UTC · schema " + SNAP.schema_version + " · generator " + (SNAP.generator || {}).version + " (" + (SNAP.generator || {}).mode + ") · times shown in " + TZ + ". ",
+      "Defensive use only. Indicators are defanged; do not visit them. ", ((SNAP.attack || {}).attribution || "")]);
+    go(SECTIONS.some(function (x) { return "#" + x[0] === location.hash; }) ? location.hash.slice(1) : current);
+  }
+  function noSnapshot(message) {
+    var main = document.getElementById("main"); main.textContent = "";
+    main.appendChild(h("div", {class: "unavailable"}, [h("h1", {class: "section", text: "No intelligence snapshot available"}), h("p", {text: message}),
+      h("p", {class: "meta", text: "This file contains no embedded snapshot and the hosted endpoint could not be reached. Build it with the ThreatIntFlux collector (python -m tifcollect run) or open the hosted site."})]));
+    companionCheck(function () {
+      if (!COMPANION.available) return;
+      var msg = h("p", {class: "meta"}), btn = h("button", {class: "btn primary", text: "Sync live intel now"});
+      btn.addEventListener("click", function () { companionSync(btn, msg); });
+      main.firstChild.appendChild(h("div", null, [h("p", {text: "The local companion is running. Collect a first snapshot:"}), btn, msg]));
+    });
+    document.getElementById("status").appendChild(h("span", {class: "chip"}, [h("span", {class: "dot bad"}), "No data"]));
+  }
+
+  // ------------------------------------------------------- snapshot loading
+  function plausible(d) { return d && typeof d === "object" && d.schema_version === "1.0" && typeof d.generated_at === "string" && Array.isArray(d.sources) && d.briefing && d.overview; }
+  function refresh(manual) {
+    if (!ENDPOINT || ENDPOINT.indexOf("__TIF_") === 0) { ENDPOINT_STATE = {state: "none", message: "No hosted endpoint is configured for this copy."}; if (SNAP) { SOURCE_MODE = "offline"; renderStatus(); } return; }
+    var isFile = location.protocol === "file:" || location.protocol === "about:";
+    var absolute = /^https:\/\//.test(ENDPOINT);
+    if (isFile && !absolute) { ENDPOINT_STATE = {state: "local", message: "Opened as a local file, so the hosted endpoint is not reachable from here. The embedded snapshot works offline; open the hosted site for automatic daily updates."}; if (SNAP) { SOURCE_MODE = "offline"; renderStatus(); if (manual) go(current); } else noSnapshot(ENDPOINT_STATE.message); return; }
+    if (navigator.onLine === false) { ENDPOINT_STATE = {state: "offline", message: "Your device is offline. Showing the last snapshot embedded in this file; it will not update until you reconnect."}; if (SNAP) { SOURCE_MODE = "offline"; go(current); renderStatus(); } else noSnapshot(ENDPOINT_STATE.message); return; }
+    var ctrl = window.AbortController ? new AbortController() : null, timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 10000);
+    fetch(ENDPOINT + (ENDPOINT.indexOf("?") >= 0 ? "&" : "?") + "t=" + Date.now(), {cache: "no-store", credentials: "omit", signal: ctrl ? ctrl.signal : undefined})
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (d) {
+        clearTimeout(timer);
+        if (!plausible(d)) throw new Error("the endpoint returned data that is not a ThreatIntFlux snapshot");
+        if (!SNAP || new Date(d.generated_at) > new Date(SNAP.generated_at)) { SNAP = d; SOURCE_MODE = "live"; ENDPOINT_STATE = {state: "ok", message: "Loaded the latest snapshot from the hosted endpoint."}; renderAll(); }
+        else { SOURCE_MODE = "live"; ENDPOINT_STATE = {state: "ok", message: "The embedded snapshot is the latest published."}; renderStatus(); if (manual) go(current); }
+      })
+      .catch(function (err) {
+        clearTimeout(timer);
+        ENDPOINT_STATE = {state: "error", message: "The hosted endpoint could not be reached (" + (err && err.name === "AbortError" ? "timed out" : (err && err.message) || "network error") + "). Showing the embedded snapshot from " + (SNAP ? fmt(SNAP.generated_at, true) : "—") + "."};
+        if (SNAP) { SOURCE_MODE = "offline"; renderStatus(); go(current); } else noSnapshot(ENDPOINT_STATE.message);
+      });
+  }
+
+  function init() {
+    try { var t = localStorage.getItem("tif-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) { /* storage may be unavailable */ }
+    document.getElementById("theme").addEventListener("click", function () {
+      var next = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = next;
+      try { localStorage.setItem("tif-theme", next); } catch (e) { /* ignore */ }
+    });
+    document.getElementById("refresh").addEventListener("click", function () { refresh(true); });
+    document.getElementById("present").addEventListener("click", function () {
+      var on = !document.body.classList.contains("present"); document.body.classList.toggle("present", on);
+      if (on && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function () {});
+      if (!on && document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+      clearInterval(presentTimer);
+      if (on) presentTimer = setInterval(function () { var ids = ["overview", "briefing", "vulns", "reports", "attack"]; go(ids[(ids.indexOf(current) + 1) % ids.length]); }, 45000);
+    });
+    document.addEventListener("fullscreenchange", function () { if (!document.fullscreenElement && document.body.classList.contains("present")) { document.body.classList.remove("present"); clearInterval(presentTimer); } });
+    wireSearch();
+    try { SNAP = JSON.parse(document.getElementById("tif-snapshot").textContent); } catch (e) { SNAP = null; }
+    if (SNAP && !plausible(SNAP)) SNAP = null;
+    if (SNAP) renderAll();
+    refresh(false);
+    companionCheck(function () { if (COMPANION.available) renderStatus(); });
+    window.addEventListener("online", function () { refresh(true); });
+    window.addEventListener("offline", function () { if (SNAP) { SOURCE_MODE = "offline"; ENDPOINT_STATE = {state: "offline", message: "Your device went offline. Showing the last loaded snapshot."}; renderStatus(); go(current); } });
+    setInterval(function () { if (SNAP) renderStatus(); }, 60000);
+    setInterval(function () { if (document.visibilityState === "visible" && SOURCE_MODE === "live") refresh(false); }, 30 * 60000);
+  }
+  window.__threatintflux = {stixPattern: function (t, v) { return stixPattern(t, refang(v)); }, get snapshot() { return SNAP; }, go: go, searchAll: searchAll, mode: function () { return SOURCE_MODE; }, endpointState: function () { return ENDPOINT_STATE; }};
+  init();
+})();
+</script>
+</body>
+</html>

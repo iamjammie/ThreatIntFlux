@@ -1,5 +1,16 @@
 __pycache__/
 .pytest_cache/
+*.pyc
+.venv/
+.env
+node_modules/
+.next/
+# Build output (the workflow builds the public site; the companion builds the local edition)
+site/
+local-site/
+.site-*
+.tifcollect.lock
+snapshot.json
+# Legacy ThreatIntFlux files
 threatintflux_feed.json
 threatintflux_data.db
-*.pyc
