@@ -12,7 +12,7 @@ jobs:
   collector:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
         with: { python-version: "3.12" }
       - run: pip install -r collector/requirements.txt jsonschema pytest pip-audit
@@ -25,7 +25,7 @@ jobs:
   e2e:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
         with: { python-version: "3.12" }
       - uses: actions/setup-node@v6
@@ -43,7 +43,7 @@ jobs:
   soc-backend:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
         with: { python-version: "3.12" }
       - run: pip install -r soc-pro/backend/requirements-dev.txt pip-audit
@@ -56,7 +56,7 @@ jobs:
   soc-frontend:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v6
         with: { node-version: "24" }
       - working-directory: soc-pro/frontend
@@ -68,7 +68,7 @@ jobs:
   containers:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Build images
         run: |
           docker build -t threatintflux-backend:ci soc-pro/backend
