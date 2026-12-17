@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TEST FIXTURE -->
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Fixture Government CERT</title>
+  <entry>
+    <title>Fixture advisory: APT29 exploits CVE-2099-1111 in VPN appliances</title>
+    <link rel="alternate" href="https://cert.test/advisories/2099-001"/>
+    <published>2026-12-16T10:00:00Z</published>
+    <summary>Official advisory on exploitation of CVE-2099-1111 affecting Fortinet devices.</summary>
+  </entry>
+  <entry>
+    <title>Fixture advisory without a date</title>
+    <link href="https://cert.test/advisories/undated"/>
+    <summary>No publication date in feed.</summary>
+  </entry>
+</feed>

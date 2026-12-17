@@ -1,0 +1,9 @@
+version: 2
+updates:
+  - { package-ecosystem: github-actions, directory: "/", schedule: { interval: weekly } }
+  - { package-ecosystem: pip, directory: "/soc-pro/backend", schedule: { interval: weekly } }
+  - { package-ecosystem: pip, directory: "/collector", schedule: { interval: weekly } }
+  - { package-ecosystem: npm, directory: "/soc-pro/frontend", schedule: { interval: weekly } }
+  - { package-ecosystem: docker, directory: "/soc-pro/backend", schedule: { interval: weekly } }
+  - { package-ecosystem: docker, directory: "/soc-pro/frontend", schedule: { interval: weekly } }
+  - { package-ecosystem: npm, directory: "/e2e", schedule: { interval: weekly } }

@@ -1,0 +1,727 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://iamjammie.github.io/ThreatIntFlux/data/snapshot.schema.json",
+  "title": "ThreatIntFlux snapshot",
+  "description": "Sanitized public intelligence snapshot. Every record names its source; unknown values are null, never 0. IOC values are defanged.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "generated_at",
+    "generator",
+    "timezone",
+    "sources",
+    "overview",
+    "briefing",
+    "summaries",
+    "vulnerabilities",
+    "reports",
+    "iocs",
+    "watch",
+    "social",
+    "history",
+    "claim_labels",
+    "edition",
+    "trust_labels"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "ts": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\+00:00|Z)$"
+    },
+    "date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^https?://[^\\s<>\"]+$",
+      "maxLength": 1024
+    },
+    "text": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 2000,
+      "pattern": "^[^<>]*$"
+    },
+    "strlist": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 200,
+        "pattern": "^[^<>]*$"
+      }
+    },
+    "claim": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "confirmed_exploitation",
+        "official_advisory",
+        "vendor_report",
+        "vendor_advisory",
+        "community_report",
+        "unverified_social",
+        "reference_knowledge",
+        "model_estimate",
+        "reference",
+        "media_report",
+        "leak_site_claim",
+        null
+      ]
+    },
+    "tier": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "verified",
+        "trusted",
+        "unverified",
+        "untrusted",
+        null
+      ]
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "enum": [
+        "1.0"
+      ]
+    },
+    "generated_at": {
+      "$ref": "#/$defs/ts"
+    },
+    "previous_generated_at": {
+      "$ref": "#/$defs/ts"
+    },
+    "stale_after_hours": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "timezone": {
+      "type": "string",
+      "maxLength": 64
+    },
+    "claim_labels": {
+      "type": "object"
+    },
+    "generator": {
+      "type": "object",
+      "required": [
+        "name",
+        "version",
+        "mode"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "deterministic",
+            "ai-assisted",
+            "test-fixture",
+            "demonstration"
+          ]
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "category",
+          "status",
+          "last_attempt",
+          "last_success",
+          "error"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "vulnerability",
+              "actor_ttp",
+              "ioc",
+              "government",
+              "vendor",
+              "psirt",
+              "social",
+              "news",
+              "community",
+              "ransomware"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "failed",
+              "stale",
+              "not_configured",
+              "disabled",
+              "manual",
+              "local_only"
+            ]
+          },
+          "official_url": {
+            "$ref": "#/$defs/url"
+          },
+          "last_attempt": {
+            "$ref": "#/$defs/ts"
+          },
+          "last_success": {
+            "$ref": "#/$defs/ts"
+          },
+          "record_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "error": {
+            "$ref": "#/$defs/text"
+          },
+          "claim_type": {
+            "$ref": "#/$defs/claim"
+          },
+          "trust_tier": {
+            "$ref": "#/$defs/tier"
+          }
+        }
+      }
+    },
+    "overview": {
+      "type": "object",
+      "required": [
+        "metrics"
+      ],
+      "properties": {
+        "metrics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "label",
+              "value",
+              "status",
+              "method"
+            ],
+            "properties": {
+              "value": {
+                "type": [
+                  "integer",
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "ok",
+                  "unavailable"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "briefing": {
+      "type": "object",
+      "required": [
+        "date",
+        "period_start",
+        "period_end",
+        "insufficient",
+        "executive_summary",
+        "sections",
+        "gaps",
+        "references",
+        "method"
+      ],
+      "properties": {
+        "date": {
+          "$ref": "#/$defs/date"
+        },
+        "period_start": {
+          "$ref": "#/$defs/ts"
+        },
+        "period_end": {
+          "$ref": "#/$defs/ts"
+        },
+        "insufficient": {
+          "type": "boolean"
+        },
+        "executive_summary": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[^<>]*$"
+          }
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "title",
+              "items",
+              "empty_statement"
+            ],
+            "properties": {
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "text",
+                    "claim_type",
+                    "refs"
+                  ],
+                  "properties": {
+                    "text": {
+                      "type": "string",
+                      "pattern": "^[^<>]*$"
+                    },
+                    "claim_type": {
+                      "$ref": "#/$defs/claim"
+                    },
+                    "refs": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "url": {
+                            "$ref": "#/$defs/url"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "url"
+            ],
+            "properties": {
+              "url": {
+                "$ref": "#/$defs/url"
+              }
+            }
+          }
+        }
+      }
+    },
+    "vulnerabilities": {
+      "type": "object",
+      "properties": {
+        "kev": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "recent": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "cve",
+                  "vendor",
+                  "product",
+                  "date_added",
+                  "ransomware_use",
+                  "source_id"
+                ],
+                "properties": {
+                  "cve": {
+                    "type": "string",
+                    "pattern": "^CVE-\\d{4}-\\d{4,7}$"
+                  },
+                  "date_added": {
+                    "$ref": "#/$defs/date"
+                  },
+                  "due_date": {
+                    "$ref": "#/$defs/date"
+                  },
+                  "description": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "ransomware_use": {
+                    "type": "string",
+                    "enum": [
+                      "Known",
+                      "Unknown"
+                    ]
+                  },
+                  "references": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/url"
+                    }
+                  },
+                  "epss": {
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "properties": {
+                      "epss": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "date": {
+                        "$ref": "#/$defs/date"
+                      }
+                    }
+                  },
+                  "cvss": {
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            },
+            "daily_additions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "date",
+                  "count"
+                ],
+                "properties": {
+                  "date": {
+                    "$ref": "#/$defs/date"
+                  },
+                  "count": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ghsa": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "url"
+            ],
+            "properties": {
+              "url": {
+                "$ref": "#/$defs/url"
+              }
+            }
+          }
+        }
+      }
+    },
+    "reports": {
+      "type": "object",
+      "required": [
+        "items",
+        "window_days"
+      ],
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "title",
+              "url",
+              "source_id",
+              "source_name",
+              "claim_type",
+              "published_at",
+              "collected_at",
+              "incident_date",
+              "supporting",
+              "source_count"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{16}$"
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 300,
+                "pattern": "^[^<>]*$"
+              },
+              "url": {
+                "$ref": "#/$defs/url"
+              },
+              "claim_type": {
+                "$ref": "#/$defs/claim"
+              },
+              "published_at": {
+                "$ref": "#/$defs/ts"
+              },
+              "collected_at": {
+                "$ref": "#/$defs/ts"
+              },
+              "incident_date": {
+                "$ref": "#/$defs/date"
+              },
+              "summary": {
+                "$ref": "#/$defs/text"
+              },
+              "cves": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^CVE-\\d{4}-\\d{4,7}$"
+                }
+              },
+              "attack_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^T\\d{4}(\\.\\d{3})?$"
+                }
+              },
+              "vendors": {
+                "$ref": "#/$defs/strlist"
+              },
+              "sectors": {
+                "$ref": "#/$defs/strlist"
+              },
+              "countries": {
+                "$ref": "#/$defs/strlist"
+              },
+              "actors": {
+                "$ref": "#/$defs/strlist"
+              },
+              "topics": {
+                "$ref": "#/$defs/strlist"
+              },
+              "source_count": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "supporting": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "source_name",
+                    "url",
+                    "independent"
+                  ],
+                  "properties": {
+                    "url": {
+                      "$ref": "#/$defs/url"
+                    }
+                  }
+                }
+              },
+              "trust_tier": {
+                "$ref": "#/$defs/tier"
+              },
+              "named_actors": {
+                "$ref": "#/$defs/strlist"
+              }
+            }
+          }
+        }
+      }
+    },
+    "iocs": {
+      "type": "object",
+      "required": [
+        "available",
+        "items",
+        "window_days",
+        "method"
+      ],
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "type",
+              "value",
+              "source_id",
+              "source_name",
+              "collected_at"
+            ],
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "ipv4",
+                  "ipv6",
+                  "domain",
+                  "url",
+                  "md5",
+                  "sha1",
+                  "sha256"
+                ]
+              },
+              "value": {
+                "type": "string",
+                "maxLength": 2100,
+                "not": {
+                  "pattern": "(?i)^(https?|ftp)://"
+                },
+                "pattern": "^[^<>\"\\s]+$"
+              },
+              "reference": {
+                "$ref": "#/$defs/url"
+              },
+              "first_seen": {
+                "$ref": "#/$defs/ts"
+              },
+              "last_seen": {
+                "$ref": "#/$defs/ts"
+              },
+              "collected_at": {
+                "$ref": "#/$defs/ts"
+              },
+              "confidence": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 100
+              },
+              "trust_tier": {
+                "$ref": "#/$defs/tier"
+              }
+            }
+          }
+        }
+      }
+    },
+    "attack": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "summaries": {
+      "type": "object"
+    },
+    "watch": {
+      "type": "object",
+      "required": [
+        "india"
+      ]
+    },
+    "social": {
+      "type": "object",
+      "required": [
+        "configured",
+        "items"
+      ]
+    },
+    "history": {
+      "type": "object",
+      "required": [
+        "daily"
+      ],
+      "properties": {
+        "daily": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "date"
+            ],
+            "properties": {
+              "date": {
+                "$ref": "#/$defs/date"
+              }
+            }
+          }
+        }
+      }
+    },
+    "trust_labels": {
+      "type": "object"
+    },
+    "edition": {
+      "type": "string",
+      "enum": [
+        "public",
+        "local"
+      ]
+    },
+    "ransomware": {
+      "type": "object",
+      "required": [
+        "available",
+        "method"
+      ],
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "$ref": "#/$defs/url"
+              },
+              "victim": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

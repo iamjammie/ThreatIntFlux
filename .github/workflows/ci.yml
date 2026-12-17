@@ -1,0 +1,91 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  collector:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - run: pip install -r collector/requirements.txt jsonschema pytest pip-audit
+      - name: Collector, companion and fixture tests
+        working-directory: collector
+        run: pytest -q tests
+      - name: Dependency audit
+        run: pip-audit -r collector/requirements.txt
+
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v6
+        with: { node-version: "22" }
+      - run: pip install -r collector/requirements.txt pytest
+      - name: Browser tests (jsdom + headless Chrome)
+        working-directory: e2e
+        env:
+          PYTHON: python
+          CHROME_PATH: /usr/bin/google-chrome
+        run: |
+          npm install --no-audit --no-fund
+          npm test
+
+  soc-backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - run: pip install -r soc-pro/backend/requirements-dev.txt pip-audit
+      - name: SOC Pro API tests
+        working-directory: soc-pro/backend
+        run: pytest -q
+      - name: Dependency audit
+        run: pip-audit -r soc-pro/backend/requirements.txt
+
+  soc-frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with: { node-version: "24" }
+      - working-directory: soc-pro/frontend
+        run: |
+          npm install --no-audit --no-fund
+          npm run typecheck
+          npm audit --omit=dev --audit-level=high
+
+  containers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build images
+        run: |
+          docker build -t threatintflux-backend:ci soc-pro/backend
+          docker build -t threatintflux-frontend:ci soc-pro/frontend
+      # Supply-chain note: trivy-action tags 0.0.1-0.34.2 were hijacked on 2026-03-19 (CVE-2026-33634) and
+      # 0.31.0-0.33.1 have a command-injection flaw (CVE-2026-26189). Use >= v0.36.0 and pin to the full
+      # commit SHA of a release you have verified (Dependabot can keep the SHA current).
+      - name: Scan images (Trivy)
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: threatintflux-backend:ci
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "1"
+      - uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: threatintflux-frontend:ci
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "1"
