@@ -72,7 +72,7 @@ jobs:
                 --previous "${base}/data/latest.json"
                 --endpoint "${base}/data/latest.json")
           if [ -n "${ONLY:-}" ]; then args+=(--only "$ONLY"); fi
-          python -m tlcollect "${args[@]}"
+          python -m tifcollect "${args[@]}"
           echo "generated_at=$(python -c 'import json;print(json.load(open("../snapshot.json"))["generated_at"])')" >> "$GITHUB_OUTPUT"
 
       - name: Check the built site for secrets
